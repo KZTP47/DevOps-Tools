@@ -33,11 +33,13 @@
     a { color: inherit; }
 
     .topbar { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid rgba(217, 224, 232, 0.86); background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(14px); }
-    .nav { width: min(1180px, calc(100vw - 40px)); margin: 0 auto; min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
-    .brand { font-weight: 900; text-decoration: none; }
-    .links { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
-    .links a { border: 1px solid transparent; border-radius: 8px; padding: 9px 12px; color: var(--muted); font-weight: 800; font-size: 0.88rem; text-decoration: none; }
+    .nav { width: min(1180px, calc(100vw - 40px)); margin: 0 auto; min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { font-weight: 900; text-decoration: none; font-size: 0.94rem; white-space: nowrap; }
+    .links { display: flex; gap: 4px; flex-wrap: nowrap; justify-content: flex-end; }
+    .links a { border: 1px solid transparent; border-radius: 8px; padding: 6px 8px; color: var(--muted); font-weight: 800; font-size: 0.8rem; text-decoration: none; white-space: nowrap; }
     .links a[aria-current="page"], .links a:hover { border-color: var(--line); color: var(--ink); background: var(--surface); }
+    .links a.nav-sandbox { border-color: rgba(0, 120, 212, 0.35); color: #0078d4; background: #eff6fc; }
+    .links a.nav-sandbox:hover { border-color: #0078d4; color: #ffffff; background: #0078d4; }
 
     .hero {
       min-height: 72vh;
@@ -249,6 +251,84 @@
       font-weight: 700;
     }
 
+    .tool-card-sandbox {
+      text-decoration: none;
+      border: 2px solid #0078d4;
+      background: linear-gradient(180deg, #ffffff 0%, #f3f9ff 100%);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .tool-card-sandbox:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 34px rgba(0, 120, 212, 0.18);
+      border-color: #005a9e;
+    }
+
+    .tag-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .tag.sandbox {
+      background: #0078d4;
+      color: #ffffff;
+    }
+
+    .sandbox-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 4px;
+      padding: 8px 11px;
+      border-radius: 6px;
+      background: #0078d4;
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .tool-card-sandbox:hover .sandbox-cta {
+      background: #106ebe;
+    }
+
+    .sandbox-feature-banner {
+      margin-top: 18px;
+      border: 1px solid rgba(0, 120, 212, 0.35);
+      border-left: 5px solid #0078d4;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #eff6fc 0%, #ffffff 70%);
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      text-decoration: none;
+      box-shadow: 0 10px 28px rgba(31, 45, 66, 0.06);
+    }
+
+    .sandbox-feature-banner:hover {
+      border-color: #0078d4;
+      box-shadow: 0 14px 32px rgba(0, 120, 212, 0.14);
+    }
+
+    .sandbox-feature-btn {
+      padding: 10px 16px;
+      border-radius: 8px;
+      background: #0078d4;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
     .flow-wrap {
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
@@ -399,7 +479,7 @@
       .radar-row { grid-template-columns: 94px 1fr 34px; }
       .panel { padding: 16px; }
       .nav { align-items: flex-start; flex-direction: column; padding: 14px 0; }
-      .links { justify-content: flex-start; }
+      .links { justify-content: flex-start; flex-wrap: wrap; }
     }
   </style>
 </head>
@@ -414,6 +494,7 @@
         <a href="architecture.html">Architecture</a>
         <a href="cicd.html">CI/CD Lab</a>
         <a href="study-materials.html">Study Materials</a>
+        <a class="nav-sandbox" href="#sandboxes">Sandboxes (5)</a>
       </div>
     </nav>
   </header>
@@ -424,39 +505,60 @@
       <h1>DevOps, QA and test automation dashboard</h1>
       <p class="hero-copy">A practical visual map of the tools teams combine to ship, verify, observe and improve software delivery pipelines.</p>
       <div class="hero-metrics" aria-label="Dashboard summary">
-        <div class="metric"><strong>14</strong><span>tools grouped by delivery job</span></div>
-        <div class="metric"><strong>5</strong><span>workflow layers from code to feedback</span></div>
-        <div class="metric"><strong>12</strong><span>downloaded local SVG logo assets</span></div>
+        <div class="metric"><strong>15</strong><span>tools grouped by delivery job</span></div>
+        <div class="metric"><strong>5</strong><span>realistic interactive hands-on sandboxes</span></div>
+        <div class="metric"><strong>13</strong><span>downloaded local SVG logo assets</span></div>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="band">
+    <section class="band" id="sandboxes">
       <div class="band-inner">
         <div class="section-head">
           <h2>Tool Landscape</h2>
           <p>Selected from official documentation and vendor pages, organized by the role each tool plays in a modern delivery system.</p>
         </div>
         <div class="tool-grid">
-          <article class="tool-card">
-            <div class="tool-top"><img class="logo" src="assets/logos/github-actions.svg" alt="GitHub Actions logo"><span class="tag ci">CI/CD</span></div>
+          <a class="tool-card tool-card-sandbox" href="modules/github-actions/index.html" aria-label="Open GitHub Actions Interactive Sandbox">
+            <div class="tool-top">
+              <img class="logo" src="assets/logos/github-actions.svg" alt="GitHub Actions logo">
+              <div class="tag-group"><span class="tag ci">CI/CD</span><span class="tag sandbox">Sandbox</span></div>
+            </div>
             <h3>GitHub Actions</h3>
             <p>Automates build, test and deployment workflows directly from repositories.</p>
-            <div class="fit"><div class="bar"><span style="width: 92%"></span></div><small>Best fit: repo-native automation</small></div>
-          </article>
-          <article class="tool-card">
-            <div class="tool-top"><img class="logo" src="assets/logos/jenkins.svg" alt="Jenkins logo"><span class="tag ci">CI/CD</span></div>
+            <div class="fit">
+              <div class="bar"><span style="width: 92%"></span></div>
+              <small>Best fit: repo-native automation</small>
+              <div class="sandbox-cta"><span>Open Interactive Sandbox</span><span>-&gt;</span></div>
+            </div>
+          </a>
+          <a class="tool-card tool-card-sandbox" href="modules/jenkins/index.html" aria-label="Open Jenkins Interactive Sandbox">
+            <div class="tool-top">
+              <img class="logo" src="assets/logos/jenkins.svg" alt="Jenkins logo">
+              <div class="tag-group"><span class="tag ci">CI/CD</span><span class="tag sandbox">Sandbox</span></div>
+            </div>
             <h3>Jenkins</h3>
             <p>Open-source automation server for building, testing and deploying code.</p>
-            <div class="fit"><div class="bar"><span style="width: 88%"></span></div><small>Best fit: self-hosted pipelines</small></div>
-          </article>
-          <article class="tool-card">
-            <div class="tool-top"><img class="logo" src="assets/logos/docker.svg" alt="Docker logo"><span class="tag runtime">Runtime</span></div>
+            <div class="fit">
+              <div class="bar"><span style="width: 88%"></span></div>
+              <small>Best fit: self-hosted pipelines</small>
+              <div class="sandbox-cta"><span>Open Interactive Sandbox</span><span>-&gt;</span></div>
+            </div>
+          </a>
+          <a class="tool-card tool-card-sandbox" href="modules/docker/index.html" aria-label="Open Docker Interactive Sandbox">
+            <div class="tool-top">
+              <img class="logo" src="assets/logos/docker.svg" alt="Docker logo">
+              <div class="tag-group"><span class="tag runtime">Runtime</span><span class="tag sandbox">Sandbox</span></div>
+            </div>
             <h3>Docker</h3>
             <p>Platform for developing, shipping and running applications in containers.</p>
-            <div class="fit"><div class="bar"><span style="width: 95%"></span></div><small>Best fit: consistent environments</small></div>
-          </article>
+            <div class="fit">
+              <div class="bar"><span style="width: 95%"></span></div>
+              <small>Best fit: consistent environments</small>
+              <div class="sandbox-cta"><span>Open Interactive Sandbox</span><span>-&gt;</span></div>
+            </div>
+          </a>
           <article class="tool-card">
             <div class="tool-top"><img class="logo" src="assets/logos/kubernetes.svg" alt="Kubernetes logo"><span class="tag runtime">Runtime</span></div>
             <h3>Kubernetes</h3>
@@ -499,12 +601,19 @@
             <p>Full-featured Python testing framework for writing simple and scalable tests.</p>
             <div class="fit"><div class="bar"><span style="width: 92%"></span></div><small>Best fit: Python test automation</small></div>
           </article>
-          <article class="tool-card">
-            <div class="tool-top"><img class="logo" src="assets/logos/postman.svg" alt="Postman logo"><span class="tag api">API</span></div>
+          <a class="tool-card tool-card-sandbox" href="modules/postman/index.html" aria-label="Open Postman Interactive Sandbox">
+            <div class="tool-top">
+              <img class="logo" src="assets/logos/postman.svg" alt="Postman logo">
+              <div class="tag-group"><span class="tag api">API</span><span class="tag sandbox">Sandbox</span></div>
+            </div>
             <h3>Postman</h3>
             <p>Platform for API development, testing, documentation and monitoring.</p>
-            <div class="fit"><div class="bar"><span style="width: 90%"></span></div><small>Best fit: API lifecycle management</small></div>
-          </article>
+            <div class="fit">
+              <div class="bar"><span style="width: 90%"></span></div>
+              <small>Best fit: API lifecycle management</small>
+              <div class="sandbox-cta"><span>Open Interactive Sandbox</span><span>-&gt;</span></div>
+            </div>
+          </a>
           <article class="tool-card">
             <div class="tool-top"><div class="logo-mark">JM</div><span class="tag qa">QA</span></div>
             <h3>JMeter</h3>
@@ -523,6 +632,22 @@
             <p>Fast, reliable end-to-end testing for modern web applications.</p>
             <div class="fit"><div class="bar"><span style="width: 93%"></span></div><small>Best fit: modern web E2E testing</small></div>
           </article>
+          <a class="tool-card tool-card-sandbox" href="modules/azure-devops/index.html" aria-label="Open Azure DevOps Interactive Sandbox">
+            <div class="tool-top">
+              <img class="logo" src="assets/logos/azure-devops.svg" alt="Azure DevOps logo">
+              <div class="tag-group">
+                <span class="tag ci">CI/CD</span>
+                <span class="tag sandbox">Sandbox</span>
+              </div>
+            </div>
+            <h3>Azure DevOps</h3>
+            <p>Realistic interactive sandbox for Boards, Git Repos, Pull Requests, CI/CD Pipelines, Test Plans and Releases.</p>
+            <div class="fit">
+              <div class="bar"><span style="width: 95%"></span></div>
+              <small>Best fit: hands-on end-to-end DevOps training</small>
+              <div class="sandbox-cta"><span>Open Interactive Sandbox</span><span>-&gt;</span></div>
+            </div>
+          </a>
         </div>
       </div>
     </section>
@@ -650,6 +775,20 @@
             <p>Use checklists, flashcards, exercises, and project ideas to turn the reference pages into a structured study plan.</p>
           </a>
         </div>
+        <div class="sandbox-feature-banner" style="cursor:default;">
+          <div>
+            <small style="color:#0078d4;font-weight:900;text-transform:uppercase;display:block;margin-bottom:4px;">5 Interactive Realistic Sandbox Modules</small>
+            <h3 style="margin:0 0 6px;font-size:1.3rem;">Practice Real DevOps &amp; QA Tools Safely Before Doing It on the Job</h3>
+            <p style="margin:0;color:var(--muted);max-width:720px;line-height:1.5;">Each simulator features step-by-step guided lessons, pulsing click highlights, Read-Aloud voice support, plain-English jargon explainers, realistic live workflows, and a Mastery Quiz.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="sandbox-feature-btn" style="text-decoration:none;background:#0969da;" href="modules/github-actions/index.html">GitHub Actions</a>
+            <a class="sandbox-feature-btn" style="text-decoration:none;background:#d33833;" href="modules/jenkins/index.html">Jenkins</a>
+            <a class="sandbox-feature-btn" style="text-decoration:none;background:#1d63ed;" href="modules/docker/index.html">Docker</a>
+            <a class="sandbox-feature-btn" style="text-decoration:none;background:#e5531f;" href="modules/postman/index.html">Postman</a>
+            <a class="sandbox-feature-btn" style="text-decoration:none;background:#0078d4;" href="modules/azure-devops/index.html">Azure DevOps</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -673,6 +812,7 @@
           <li><a href="https://jmeter.apache.org">Apache JMeter</a></li>
           <li><a href="https://www.elastic.co/elasticsearch">Elasticsearch by Elastic</a></li>
           <li><a href="https://www.cypress.io">Cypress official site</a></li>
+          <li><a href="https://learn.microsoft.com/en-us/azure/devops/">Azure DevOps official documentation</a></li>
         </ul>
         <p class="asset-note"><strong>Assets:</strong> Logos downloaded directly from official vendor sites and documentation portals in SVG format, stored locally under <code>assets/logos/</code>. Hero background image is a placeholder reference (<code>assets/devops-dashboard-photo.jpg</code>).</p>
       </div>

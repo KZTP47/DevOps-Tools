@@ -12,6 +12,8 @@
     .brand { font-weight: 900; text-decoration: none; } .links { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
     .links a { border: 1px solid transparent; border-radius: 8px; padding: 9px 12px; color: var(--muted); font-weight: 800; font-size: 0.88rem; text-decoration: none; }
     .links a[aria-current="page"], .links a:hover { border-color: var(--line); color: var(--ink); background: var(--surface); }
+    .links a.nav-sandbox { border-color: rgba(0, 120, 212, 0.35); color: #0078d4; background: #eff6fc; }
+    .links a.nav-sandbox:hover { border-color: #0078d4; color: #ffffff; background: #0078d4; }
     .hero { background: linear-gradient(90deg, rgba(10, 18, 32, 0.92), rgba(10, 18, 32, 0.58)), url("assets/devops-dashboard-photo.jpg") center/cover; color: white; }
     .inner { width: min(1180px, calc(100vw - 40px)); margin: 0 auto; } .hero .inner { padding: 78px 0 86px; }
     .kicker { margin: 0 0 16px; color: #a8e4c4; font-size: 0.82rem; font-weight: 900; text-transform: uppercase; }
@@ -29,7 +31,7 @@
   </style>
 </head>
 <body>
-  <header class="topbar"><nav class="nav" aria-label="Site navigation"><a class="brand" href="index.html">DevOps, QA and Test Automation</a><div class="links"><a href="index.html">Dashboard</a><a href="fundamentals.html">Fundamentals</a><a href="tools.html">Tools Guide</a><a href="architecture.html">Architecture</a><a href="cicd.html" aria-current="page">CI/CD Lab</a><a href="study-materials.html">Study Materials</a></div></nav></header>
+  <header class="topbar"><nav class="nav" aria-label="Site navigation"><a class="brand" href="index.html">DevOps, QA and Test Automation</a><div class="links"><a href="index.html">Dashboard</a><a href="fundamentals.html">Fundamentals</a><a href="tools.html">Tools Guide</a><a href="architecture.html">Architecture</a><a href="cicd.html" aria-current="page">CI/CD Lab</a><a href="study-materials.html">Study Materials</a><a class="nav-sandbox" href="index.html#sandboxes">Sandboxes (5)</a></div></nav></header>
   <main>
     <section class="hero"><div class="inner"><p class="kicker">Hands-on model</p><h1>Build your first CI/CD mental model</h1><p class="lead">A lab-style walkthrough that explains what each pipeline stage does, what evidence it should produce, and how a new user can practice it safely.</p></div></section>
     <section class="band"><div class="inner"><div class="section-head"><h2>Pipeline Walkthrough</h2><p>Think of the pipeline as a sequence of confidence-building checks, not just a button that deploys code.</p></div><div class="steps">
@@ -43,6 +45,7 @@
     <section class="band white"><div class="inner"><div class="section-head"><h2>Lab Exercises</h2><p>Use these as discussion prompts or practical assignments for beginners.</p></div><div class="grid">
       <article class="card"><h3>Design a Pipeline</h3><ul><li>Pick a simple web app.</li><li>List the build, test, deploy, and observe stages.</li><li>Mark which failures should block release.</li></ul></article>
       <article class="card"><h3>Debug a Failed Release</h3><ul><li>Read a failed test message.</li><li>Find the pipeline stage where it appeared.</li><li>Write the next action for the developer, tester, and operator.</li></ul></article>
+      <article class="card" style="grid-column:1 / -1;border:2px solid #0078d4;background:linear-gradient(90deg,#eff6fc 0%,#ffffff 70%);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;"><div><h3 style="color:#0078d4;">Try It Live: 5 Interactive Realistic DevOps Sandboxes</h3><p style="margin:0;color:var(--muted);line-height:1.55;">Practice real workflows safely with step-by-step guided lessons, pulsing click highlights, Read-Aloud voice support, plain-English decoders, and Mastery Quizzes.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><a href="modules/github-actions/index.html" style="padding:9px 13px;border-radius:8px;background:#0969da;color:#ffffff;font-weight:800;text-decoration:none;white-space:nowrap;">GitHub Actions</a><a href="modules/jenkins/index.html" style="padding:9px 13px;border-radius:8px;background:#d33833;color:#ffffff;font-weight:800;text-decoration:none;white-space:nowrap;">Jenkins</a><a href="modules/docker/index.html" style="padding:9px 13px;border-radius:8px;background:#1d63ed;color:#ffffff;font-weight:800;text-decoration:none;white-space:nowrap;">Docker</a><a href="modules/postman/index.html" style="padding:9px 13px;border-radius:8px;background:#e5531f;color:#ffffff;font-weight:800;text-decoration:none;white-space:nowrap;">Postman</a><a href="modules/azure-devops/index.html" style="padding:9px 13px;border-radius:8px;background:#0078d4;color:#ffffff;font-weight:800;text-decoration:none;white-space:nowrap;">Azure DevOps</a></div></article>
     </div></div></section>
   </main>
   <footer><div class="inner">DevOps, QA and Test Automation Dashboard (c) 2026</div></footer>

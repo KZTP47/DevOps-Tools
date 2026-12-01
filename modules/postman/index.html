@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Postman Interactive Sandbox - DevOps, QA and Test Automation</title>
+  <link rel="stylesheet" href="../shared/sandbox-core.css" />
+  <style>
+    :root {
+      --sb-accent: #ff6c37;
+      --sb-accent-hover: #e5531f;
+      --sb-accent-soft: #fff1eb;
+    }
+    [data-theme="dark"] {
+      --sb-accent: #ff7e4f;
+      --sb-accent-hover: #ff946e;
+      --sb-accent-soft: #3a1f16;
+    }
+    .pm-method {
+      display: inline-block;
+      font-family: var(--sb-font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      min-width: 44px;
+      text-align: left;
+    }
+    .pm-method.GET { color: #0f8a4b; }
+    .pm-method.POST { color: #b7791f; }
+    .pm-method.PUT { color: #1d63ed; }
+    .pm-method.DELETE { color: #c5221f; }
+    [data-theme="dark"] .pm-method.GET { color: #3fb950; }
+    [data-theme="dark"] .pm-method.POST { color: #e3b341; }
+    [data-theme="dark"] .pm-method.PUT { color: #58a6ff; }
+    [data-theme="dark"] .pm-method.DELETE { color: #f85149; }
+
+    .pm-request-bar {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .pm-url-input {
+      flex: 1;
+      min-width: 240px;
+      font-family: var(--sb-font-mono);
+      font-size: 13px;
+    }
+    .pm-send-btn {
+      min-width: 96px;
+      font-size: 14px;
+      padding: 8px 18px;
+    }
+    .pm-response-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      margin-bottom: 10px;
+    }
+    .pm-snippet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pm-snippet-btn {
+      text-align: left;
+      padding: 7px 10px;
+      border-radius: 5px;
+      border: 1px solid var(--sb-border-strong);
+      background: var(--sb-bg-surface-alt);
+      color: var(--sb-text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pm-snippet-btn:hover {
+      border-color: var(--sb-accent);
+      background: var(--sb-accent-soft);
+      color: var(--sb-accent);
+    }
+    .pm-env-select {
+      padding: 5px 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header class="sb-topbar">
+    <div class="sb-topbar-left">
+      <button class="sb-icon-btn sb-mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <a class="sb-back-link" href="../../index.html">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+        <span>DevOps Dashboard</span>
+      </a>
+      <span class="sb-divider"></span>
+      <button class="sb-brand" id="logoHomeBtn">
+        <img src="../../assets/logos/postman.svg" alt="Postman logo" style="width:22px;height:22px;object-fit:contain;" />
+        <span>Postman</span>
+      </button>
+      <div class="sb-breadcrumb">
+        <span>ShopFlow API Workspace</span>
+      </div>
+    </div>
+
+    <div class="sb-topbar-right">
+      <select id="pmEnvTopSelect" class="sb-select pm-env-select" title="Active Postman Environment"></select>
+      <button class="sb-btn coach-on" id="toggleCoachModeBtn">Coach: <strong id="coachModeLabel">ON</strong></button>
+      <button class="sb-btn soft" id="toggleMissionsBtn">Lessons (<span id="missionCounter">0/7</span>)</button>
+      <button class="sb-btn" id="openGlossaryBtn">Glossary &amp; Quiz</button>
+      <button class="sb-icon-btn" id="toggleThemeBtn" aria-label="Toggle theme">
+        <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="sb-shell">
+    <div class="sb-scrim" id="sidebarScrim"></div>
+
+    <aside class="sb-sidebar" id="sidebar">
+      <div class="sb-sidebar-header">
+        <div style="width:30px;height:30px;border-radius:6px;background:#ff6c37;color:#fff;font-weight:800;display:grid;place-items:center;font-size:13px;">PM</div>
+        <div>
+          <div style="font-weight:800;font-size:13.5px;">ShopFlow API</div>
+          <div style="font-size:11.5px;color:var(--sb-text-secondary);">Live REST API Sandbox</div>
+        </div>
+      </div>
+      <nav class="sb-sidebar-nav" id="sidebarNav"></nav>
+      <div class="sb-sidebar-footer">
+        <div class="sb-safe-pill"><span class="sb-safe-dot"></span><span>Safe Local Mock Server</span></div>
+        <div class="row">
+          <button class="sb-btn" id="exportJsonBtn">Save</button>
+          <button class="sb-btn" id="importJsonBtn">Load</button>
+          <button class="sb-btn" id="replayIntroBtn">Intro</button>
+        </div>
+        <button class="sb-btn danger" id="resetSimBtn">Reset Sandbox</button>
+        <input type="file" id="jsonFileInput" class="hidden-file-input" accept=".json" />
+      </div>
+    </aside>
+
+    <main class="sb-workspace">
+      <div class="sb-view-header" id="viewHeader"></div>
+      <div class="sb-view-body" id="viewBody"></div>
+      <div class="sb-coach-bar" id="coachBar" role="region" aria-label="Interactive Beginner Coach"></div>
+    </main>
+  </div>
+
+  <aside class="sb-drawer" id="missionsDrawer">
+    <div class="sb-drawer-head">
+      <div>
+        <h3 style="font-size:15px;">Postman Guided Lessons</h3>
+        <div style="font-size:12px;color:var(--sb-text-secondary);">7 hands-on lessons: GET, Params, POST, Auth Tokens &amp; Automated Tests</div>
+      </div>
+      <button class="sb-icon-btn" id="closeMissionsBtn" aria-label="Close">X</button>
+    </div>
+    <div class="sb-drawer-body" id="missionsBody"></div>
+  </aside>
+
+  <div class="term-popover" id="termPopover" role="dialog" aria-hidden="true">
+    <div class="term-popover-head">
+      <strong id="termPopoverTitle">Term</strong>
+      <button class="sb-icon-btn" style="width:24px;height:24px;font-size:11px;" id="closeTermPopoverBtn" aria-label="Close">X</button>
+    </div>
+    <div class="term-popover-body" id="termPopoverBody"></div>
+  </div>
+
+  <div class="sb-modal-backdrop" id="modalBackdrop">
+    <div class="sb-modal" id="modalContainer" role="dialog" aria-modal="true">
+      <div class="sb-modal-head">
+        <h3 id="modalTitle" style="font-size:16px;">Dialog</h3>
+        <button class="sb-icon-btn" id="closeModalBtn" aria-label="Close">X</button>
+      </div>
+      <div class="sb-modal-body" id="modalBody"></div>
+      <div class="sb-modal-foot" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <div class="sb-toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="../shared/sandbox-core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

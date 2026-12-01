@@ -12,6 +12,8 @@
     .brand { font-weight: 900; text-decoration: none; } .links { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
     .links a { border: 1px solid transparent; border-radius: 8px; padding: 9px 12px; color: var(--muted); font-weight: 800; font-size: 0.88rem; text-decoration: none; }
     .links a[aria-current="page"], .links a:hover { border-color: var(--line); color: var(--ink); background: var(--surface); }
+    .links a.nav-sandbox { border-color: rgba(0, 120, 212, 0.35); color: #0078d4; background: #eff6fc; }
+    .links a.nav-sandbox:hover { border-color: #0078d4; color: #ffffff; background: #0078d4; }
     .hero { background: linear-gradient(90deg, rgba(10, 18, 32, 0.92), rgba(10, 18, 32, 0.58)), url("assets/devops-dashboard-photo.jpg") center/cover; color: white; }
     .inner { width: min(1180px, calc(100vw - 40px)); margin: 0 auto; } .hero .inner { padding: 78px 0 86px; }
     .kicker { margin: 0 0 16px; color: #a8e4c4; font-size: 0.82rem; font-weight: 900; text-transform: uppercase; }
@@ -41,6 +43,7 @@
         <a href="architecture.html">Architecture</a>
         <a href="cicd.html">CI/CD Lab</a>
         <a href="study-materials.html" aria-current="page">Study Materials</a>
+        <a class="nav-sandbox" href="index.html#sandboxes">Sandboxes (5)</a>
       </div>
     </nav>
   </header>

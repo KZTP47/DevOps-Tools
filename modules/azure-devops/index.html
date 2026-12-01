@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azure DevOps Interactive Sandbox - DevOps, QA and Test Automation</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- TOP AZURE DEVOPS BAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" title="Toggle navigation">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+
+      <a class="back-dashboard-link" href="../../index.html" title="Return to DevOps Tools Dashboard">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+        <span>DevOps Dashboard</span>
+      </a>
+
+      <span class="topbar-divider" aria-hidden="true"></span>
+
+      <button class="ado-logo" id="logoHomeBtn" title="Go to Project Overview">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M0 8.877L2.247 5.91l8.405-3.416V.022l7.37 5.393L2.966 8.338v8.225L0 15.707zm24-4.45v14.651l-5.753 4.9-9.303-3.057v3.056l-5.978-7.416 15.057 1.798V5.415z"/>
+        </svg>
+        <span>Azure DevOps</span>
+      </button>
+
+      <div class="breadcrumb" id="breadcrumb">
+        <span class="crumb-link" id="crumbOrg">LearnDevOpsOrg</span>
+        <span class="sep">/</span>
+        <strong class="crumb-link" id="crumbProj">ShopFlow-WebApp</strong>
+        <span class="sep">/</span>
+        <span id="breadcrumbCurrent">Overview</span>
+      </div>
+    </div>
+
+    <div class="topbar-center">
+      <div class="global-search-wrap" id="globalSearchWrap">
+        <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="globalSearchInput" class="global-search-input" placeholder="Search work items, files, PRs, runs... (Press /)" autocomplete="off" />
+        <div class="search-dropdown" id="searchDropdown"></div>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button class="pill-btn coach-toggle-btn active" id="toggleCoachModeBtn" title="Toggle beginner explanations, tooltips, and guided coach bar">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>Coach: <strong id="coachModeLabel">ON</strong></span>
+      </button>
+      <button class="pill-btn mission-btn" id="toggleMissionsBtn" title="Open step-by-step guided lessons">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <span>Lessons (<span id="missionCounter">0/8</span>)</span>
+      </button>
+      <button class="pill-btn" id="openGlossaryBtn" title="Plain-English Azure DevOps Dictionary and Mastery Quiz">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Glossary &amp; Quiz</span>
+      </button>
+      <button class="icon-btn" id="toggleThemeBtn" title="Switch Light / Dark theme" aria-label="Switch theme">
+        <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <div class="avatar" title="You (DevOps &amp; QA Learner)">YO</div>
+    </div>
+  </header>
+
+  <!-- MAIN APPLICATION SHELL -->
+  <div class="shell">
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+    <!-- LEFT HUB SIDEBAR -->
+    <aside class="sidebar" id="sidebar" aria-label="Azure DevOps Hubs">
+      <div class="project-banner">
+        <div class="project-icon">SF</div>
+        <div class="project-meta">
+          <div class="project-name">ShopFlow-WebApp</div>
+          <div class="project-sub">Agile &middot; CI/CD &amp; QA Sandbox</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="sidebarNav"></nav>
+
+      <div class="sidebar-footer">
+        <div class="sandbox-status-pill">
+          <span class="status-dot"></span>
+          <span>Safe Sandbox (Local Only)</span>
+        </div>
+        <div class="row">
+          <button class="pill-btn" id="exportJsonBtn" title="Download your sandbox state as JSON">Save</button>
+          <button class="pill-btn" id="importJsonBtn" title="Load a saved JSON sandbox file">Load</button>
+          <button class="pill-btn" id="replayIntroBtn" title="Watch the 30-second beginner overview again">Intro</button>
+        </div>
+        <button class="pill-btn danger" id="resetSimBtn">Reset Sandbox</button>
+        <input type="file" id="jsonFileInput" class="hidden-file-input" accept=".json" />
+      </div>
+    </aside>
+
+    <!-- WORKSPACE -->
+    <main class="workspace">
+      <div class="view-header" id="viewHeader"></div>
+      <div class="view-body" id="viewBody"></div>
+
+      <!-- PERSISTENT INTERACTIVE BEGINNER COACH BAR -->
+      <div class="coach-bar" id="coachBar" role="region" aria-label="Interactive Beginner Coach"></div>
+    </main>
+  </div>
+
+  <!-- GUIDED LESSONS DRAWER -->
+  <aside class="drawer" id="missionsDrawer" aria-label="Guided Lessons">
+    <div class="drawer-header">
+      <div>
+        <h3>Zero-to-Hero Guided Lessons</h3>
+        <div class="drawer-sub">Complete all 8 hands-on tasks to master real Azure DevOps</div>
+      </div>
+      <button class="icon-btn" id="closeMissionsBtn" aria-label="Close lessons drawer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="missionsBody"></div>
+  </aside>
+
+  <!-- TERM EXPLAINER POPOVER -->
+  <div class="term-popover" id="termPopover" role="dialog" aria-hidden="true">
+    <div class="term-popover-head">
+      <strong id="termPopoverTitle">Term</strong>
+      <button class="icon-btn small" id="closeTermPopoverBtn" aria-label="Close explanation">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="term-popover-body" id="termPopoverBody"></div>
+  </div>
+
+  <!-- MODAL BACKDROP -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="modalContainer" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">Dialog</h3>
+        <button class="icon-btn" id="closeModalBtn" aria-label="Close dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <!-- TOAST STACK -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
