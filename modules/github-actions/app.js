@@ -10,9 +10,9 @@
       realJob: "Most repos have a `ci.yml` workflow for tests and a `deploy.yml` workflow for releasing new versions."
     },
     "Trigger (on:)": {
-      plain: "The event that wakes up a GitHub Actions workflow — like pushing code (`push`), opening a Pull Request (`pull_request`), or clicking a manual button (`workflow_dispatch`).",
-      analogy: "Like the doorbell button that tells you someone is at the door.",
-      realJob: "Running CI on `pull_request` lets teams see green checks BEFORE merging code into `main`."
+      plain: "The event that starts a workflow, such as pushing code (`push`), opening a Pull Request (`pull_request`), or clicking a manual button (`workflow_dispatch`).",
+      analogy: "A doorbell button that signals when someone arrives.",
+      realJob: "Running CI on `pull_request` shows pass or fail status before code is merged into `main`."
     },
     "Runner": {
       plain: "A fresh cloud computer (like `ubuntu-latest`, `windows-latest`, or `macos-latest`) provided by GitHub to run your job steps.",
@@ -30,31 +30,31 @@
       realJob: "Open-source libraries and QA teams use matrix builds to test across Node/Python versions and Chrome/Firefox/WebKit simultaneously."
     },
     "Repository Secret": {
-      plain: "An encrypted password, token, or API key stored under Settings > Secrets and read inside YAML using `${{ secrets.MY_KEY }}`.",
-      analogy: "Like a locked safety deposit box — the robot can use the key inside, but nobody can read it out loud in the logs.",
-      realJob: "GitHub automatically masks secret values as `***` if a script accidentally tries to print them."
+      plain: "An encrypted password, token, or API key stored under Settings > Secrets and read in YAML with `${{ secrets.MY_KEY }}`.",
+      analogy: "A locked box. The workflow can use the key inside, but logs hide the value.",
+      realJob: "GitHub masks secret values as `***` if a script tries to print them."
     },
     "Status Check": {
-      plain: "The green checkmark or red X that GitHub Actions automatically stamps onto a Pull Request to show whether tests passed.",
-      analogy: "Like a teacher's green stamp on homework before it can be hung on the classroom wall.",
-      realJob: "With Branch Protection enabled, GitHub physically disables the Merge button until all required Status Checks turn green."
+      plain: "The pass or fail mark that GitHub Actions adds to a Pull Request after running tests.",
+      analogy: "An inspection stamp showing the checks passed before approval.",
+      realJob: "With Branch Protection enabled, GitHub disables the Merge button until required checks pass."
     },
     "Artifact": {
-      plain: "A file or folder saved by a workflow (`actions/upload-artifact@v4`) — like test reports, screenshots, or compiled website bundles — so you can download it later.",
-      analogy: "Like keeping a printed receipt after the automated checkout machine finishes.",
-      realJob: "Adding `if: always()` ensures failure screenshots still get uploaded even when a test turns red."
+      plain: "A file or folder saved by a workflow (`actions/upload-artifact@v4`), such as test reports, screenshots, or built bundles, so you can download it later.",
+      analogy: "A saved receipt kept after a build finishes.",
+      realJob: "Adding `if: always()` makes sure failure screenshots still upload when a test fails."
     },
     "workflow_dispatch": {
-      plain: "A special trigger in YAML that adds a clickable 'Run workflow' button right inside the GitHub Actions UI.",
-      analogy: "Like adding a manual 'Start Wash' button to a washing machine that normally runs on a timer.",
-      realJob: "Super helpful for triggering staging deployments, smoke tests, or one-off database maintenance safely."
+      plain: "A YAML trigger that adds a clickable 'Run workflow' button in the GitHub Actions UI.",
+      analogy: "A manual start button on a machine that normally runs on a schedule.",
+      realJob: "Useful for staging deployments, smoke tests, or one-off maintenance runs."
     }
   };
 
   const YAML_BLOCKS = [
     {
       id: "on",
-      label: "1. Triggers (`on:`) — When does this workflow start?",
+      label: "1. Triggers (`on:`): When the workflow starts",
       code: `name: CI - Build & Test
 
 on:
@@ -73,7 +73,7 @@ on:
     },
     {
       id: "lint",
-      label: "2. Job 1 (`lint-and-build`) — Fast spell-check on Ubuntu",
+      label: "2. Job 1 (`lint-and-build`): Fast check on Ubuntu",
       code: `jobs:
   lint-and-build:
     runs-on: ubuntu-latest
@@ -90,11 +90,11 @@ on:
           npm run lint`,
       plain: "Spins up a fresh Linux computer (`ubuntu-latest`), downloads your repository code (`actions/checkout@v4`), installs Node.js, and runs a quick code quality check.",
       analogy: "Checking spelling in 15 seconds before running a full rehearsal.",
-      why: "`actions/checkout@v4` is almost always Step 1 — without it, the runner has an empty folder!"
+      why: "`actions/checkout@v4` is almost always Step 1. Without it, the runner has an empty folder."
     },
     {
       id: "matrix",
-      label: "3. Job 2 (`test`) — Matrix testing across Node 18 & Node 20",
+      label: "3. Job 2 (`test`): Matrix across Node 18 and 20",
       code: `  test:
     needs: lint-and-build
     runs-on: ubuntu-latest
@@ -111,22 +111,22 @@ on:
         run: npm test
         env:
           API_KEY: \${{ secrets.API_SECRET_KEY }}`,
-      plain: "Waits until `lint-and-build` succeeds (`needs:`), then runs `npm test` twice in parallel — once on Node 18 and once on Node 20 — while safely injecting the secret `API_SECRET_KEY`.",
-      analogy: "Testing a bike on both rain tires and dry tires at the exact same time.",
+      plain: "Waits until `lint-and-build` succeeds (`needs:`), then runs `npm test` twice in parallel (Node 18 and Node 20) while passing in the secret `API_SECRET_KEY`.",
+      analogy: "Testing a bike with two tire types at the same time.",
       why: "Matrix builds prove your app works across different runtime versions without duplicating YAML code."
     },
     {
       id: "artifact",
-      label: "4. Upload Artifact (`if: always()`) — Keep reports even on failure!",
+      label: "4. Upload Artifact (`if: always()`): Keep reports on failure",
       code: `      - name: Upload HTML Test Report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: test-report-node-\${{ matrix.node-version }}
           path: reports/test-report.html`,
-      plain: "Saves the HTML test report as a downloadable Artifact in GitHub Actions — and `if: always()` guarantees it STILL saves the report even if a test fails!",
-      analogy: "Keeping the dashcam recording even if the test car bumps a cone.",
-      why: "Without `if: always()`, GitHub skips uploading the report right when you need it most!"
+      plain: "Saves the HTML test report as a downloadable Artifact. Adding `if: always()` makes sure the report still uploads even if a test fails.",
+      analogy: "Saving the camera recording even when a test run fails.",
+      why: "Without `if: always()`, GitHub skips uploading the report after a failed test."
     }
   ];
 
@@ -194,7 +194,7 @@ on:
 export function applyDiscount(subtotal, promoCode) {
   if (!promoCode) return subtotal;
 
-  // BUG: Only checks exact uppercase! Lowercase "welcome10" fails!
+  // BUG: Only checks exact uppercase. Lowercase "welcome10" fails.
   // Change promoCode === "WELCOME10" to normalize with trim() and toUpperCase()
   if (promoCode === "WELCOME10") {
     return Math.round(subtotal * 0.9 * 100) / 100;
@@ -209,7 +209,7 @@ export function applyDiscount(subtotal, promoCode) {
 export function applyDiscount(subtotal, promoCode) {
   if (!promoCode) return subtotal;
 
-  // FIXED: Safely ignore extra spaces and lowercase letters!
+  // FIXED: Safely ignore extra spaces and lowercase letters.
   if (promoCode.trim().toUpperCase() === "WELCOME10") {
     return Math.round(subtotal * 0.9 * 100) / 100;
   }
@@ -218,7 +218,7 @@ export function applyDiscount(subtotal, promoCode) {
 }`;
 
   const TEST_DISCOUNT_JS = `// tests/discount.test.js
-import { applyDiscount } from '../src/discount.js';
+import { applyDiscount } from './src/discount.js';
 
 test('WELCOME10 uppercase gives 10% off', () => {
   expect(applyDiscount(100, 'WELCOME10')).toBe(90);
@@ -311,7 +311,7 @@ test('welcome10 lowercase ALSO gives 10% off', () => {
               steps: [
                 { name: "actions/checkout@v4", status: "Passed", log: "Syncing repository: learndevops/shopflow-app (main)\nPASS: Checked out commit 8b12fa9." },
                 { name: "actions/setup-node@v4 (Node 20)", status: "Passed", log: "PASS: Node v20.18.0 ready." },
-                { name: "npm ci & npm run lint", status: "Passed", log: "added 96 packages in 9s\nPASS: ESLint checked 4 files — 0 warnings, 0 errors." }
+                { name: "npm ci & npm run lint", status: "Passed", log: "added 96 packages in 9s\nPASS: ESLint checked 4 files (0 warnings, 0 errors)." }
               ]
             },
             {
@@ -328,16 +328,16 @@ test('welcome10 lowercase ALSO gives 10% off', () => {
                   status: "Failed",
                   log: "Run npm test (with masked API_KEY=***)\n  PASS  tests/discount.test.js > WELCOME10 uppercase gives 10% off (12ms)\n  FAIL  tests/discount.test.js > welcome10 lowercase ALSO gives 10% off (8ms)\n\nAssertionError: expected 100 to be 90\n  at tests/discount.test.js:9:39\nERROR: Process completed with exit code 1.",
                   decoder: [
-                    "First test passed: 'WELCOME10' in UPPERCASE gave $90 (10% off $100).",
-                    "Second test FAILED: 'welcome10' in lowercase returned $100 instead of $90!",
-                    "Why? Look at src/discount.js line 9 — it checks exact uppercase instead of calling .toUpperCase().",
-                    "Notice API_KEY=*** — GitHub masked the secret automatically!"
+                    "First test passed: uppercase 'WELCOME10' gave $90 (10% off $100).",
+                    "Second test failed: lowercase 'welcome10' returned $100 instead of $90.",
+                    "Cause: src/discount.js line 9 checks exact uppercase instead of calling .toUpperCase().",
+                    "Note: API_KEY=*** is masked by GitHub so the real key never appears in logs."
                   ]
                 },
                 {
                   name: "Upload HTML Test Report (if: always())",
                   status: "Passed",
-                  log: "PASS: if: always() triggered! Uploaded test-report-node-20.zip (1.1 MB) even though tests failed."
+                  log: "PASS: if: always() triggered. Uploaded test-report-node-20.zip (1.1 MB) even though tests failed."
                 }
               ]
             }
@@ -427,7 +427,7 @@ test('welcome10 lowercase ALSO gives 10% off', () => {
         title: "Check Encrypted Secrets in Repository Settings",
         done: state.flags.inspectedSecrets,
         why: "Passwords and API keys NEVER belong inside code files. GitHub stores them encrypted under Settings > Secrets.",
-        coachNext: "Open the Settings tab to see how `API_SECRET_KEY` and `DEPLOY_TOKEN` are stored safely (try adding a new secret too!).",
+        coachNext: "Open the Settings tab to see how `API_SECRET_KEY` and `DEPLOY_TOKEN` are stored safely (try adding a new secret too.).",
         steps: [
           "Click the Settings tab at the top.",
           "Inspect the Actions Secrets table and Branch Protection rules."
@@ -485,7 +485,7 @@ test('welcome10 lowercase ALSO gives 10% off', () => {
         title: "Trigger a Manual Workflow (`workflow_dispatch`)",
         done: state.flags.ranManualWorkflow,
         why: "Sometimes you want to click 'Run workflow' manually to verify `main` or deploy to Staging.",
-        coachNext: "Open Actions -> click 'Run workflow' -> select branch `main` and watch the live Job Graph turn 100% green!",
+        coachNext: "Open Actions -> click 'Run workflow' -> select branch `main` and watch the live Job Graph turn 100% green.",
         steps: [
           "Go to Actions -> All Runs.",
           "Click 'Run workflow' and pick `main`.",
@@ -609,7 +609,7 @@ test('welcome10 lowercase ALSO gives 10% off', () => {
         ${tabsHtml}
         ${core.coachBanner(
           "What is this Actions page?",
-          `Every row is one automated run of your robot checklist (<code>ci.yml</code>). Click red <strong>Run #42</strong> to see WHY a test failed, or click green <strong>Run workflow</strong> ${core.termTip("workflow_dispatch")} to launch a fresh run!`,
+          `Every row is one automated run of your robot checklist (<code>ci.yml</code>). Click red <strong>Run #42</strong> to see WHY a test failed, or click green <strong>Run workflow</strong> ${core.termTip("workflow_dispatch")} to launch a fresh run.`,
           "Like a security log showing every time your automatic test robot inspected new code."
         )}
         <div class="sb-table-wrap">
@@ -619,7 +619,7 @@ test('welcome10 lowercase ALSO gives 10% off', () => {
               ${state.runs.map((r) => `
                 <tr style="cursor:pointer;" data-open-run="${r.id}">
                   <td><span class="sb-badge ${r.status === "Passed" ? "passed" : r.status === "Running" ? "active" : "failed"}">${escapeHtml(r.status)}</span></td>
-                  <td><strong>#${r.id} &mdash; ${escapeHtml(r.title)}</strong><div style="font-size:12px;color:var(--sb-text-secondary);">${escapeHtml(r.workflow)}</div></td>
+                  <td><strong>#${r.id}: ${escapeHtml(r.title)}</strong><div style="font-size:12px;color:var(--sb-text-secondary);">${escapeHtml(r.workflow)}</div></td>
                   <td><code>${escapeHtml(r.branch)}</code></td>
                   <td><span class="sb-badge neutral">${escapeHtml(r.event)}</span></td>
                   <td>${escapeHtml(r.duration)}</td>
@@ -666,7 +666,7 @@ test('welcome10 lowercase ALSO gives 10% off', () => {
             `).join("")}
           </div>
           <div class="sb-card">
-            <div class="sb-kpi-label" style="margin-bottom:6px;">Plain-English Translator</div>
+            <div class="sb-kpi-label" style="margin-bottom:6px;">What This Section Does</div>
             <h3 style="font-size:16px;color:var(--sb-accent);margin-bottom:10px;">${escapeHtml(blk.label)}</h3>
             <p style="margin-bottom:10px;"><strong>What it does:</strong> ${escapeHtml(blk.plain)}</p>
             <div class="term-popover-analogy" style="margin-bottom:10px;"><strong>Everyday Analogy:</strong> ${escapeHtml(blk.analogy)}</div>
@@ -683,7 +683,7 @@ test('welcome10 lowercase ALSO gives 10% off', () => {
             state.flags.decodedYaml = true;
             if (!wasDone) {
               core.clearSpotlight();
-              core.showToast("Lesson 2 Complete! You decoded how ci.yml works.", "success");
+              core.showToast("Lesson 2 Complete. You decoded how ci.yml works.", "success");
             }
           }
           core.saveState();
@@ -736,7 +736,7 @@ test('welcome10 lowercase ALSO gives 10% off', () => {
                     <div class="sb-terminal">${formatLogsHtml(st.log)}</div>
                     ${state.coachMode && st.decoder ? `
                       <div class="sb-decoder-box" id="ghErrorDecoder">
-                        <strong>Plain-English Error Decoder (What This Red Log Really Means):</strong>
+                        <strong>What this error means:</strong>
                         <ul>${st.decoder.map((d) => `<li>${escapeHtml(d)}</li>`).join("")}</ul>
                       </div>
                     ` : ""}
@@ -774,7 +774,7 @@ test('welcome10 lowercase ALSO gives 10% off', () => {
           state.expandedStepIdx = state.expandedStepIdx === idx ? -1 : idx;
           if (run.id === 42 && !state.flags.inspectedFailedRun) {
             state.flags.inspectedFailedRun = true;
-            core.showToast("Lesson 1 Complete! You investigated the failed GitHub Actions log.", "success");
+            core.showToast("Lesson 1 Complete. You investigated the failed GitHub Actions log.", "success");
           }
           core.saveState();
           core.render();
@@ -804,7 +804,7 @@ test('welcome10 lowercase ALSO gives 10% off', () => {
   function renderCode(state) {
     document.getElementById("viewHeader").innerHTML = `
       <div>
-        <h1>Code &mdash; learndevops/shopflow-app</h1>
+        <h1>Code: learndevops/shopflow-app</h1>
         <p>Edit code safely on a feature branch while <code>main</code> stays protected</p>
       </div>
     `;
@@ -818,7 +818,7 @@ test('welcome10 lowercase ALSO gives 10% off', () => {
     body.innerHTML = `
       ${core.coachBanner(
         "Why is `main` locked here?",
-        "Real teams protect `main` so nobody pushes untested bugs straight to live users. Switch the branch dropdown to <code>feature/fix-discount-case</code>, fix <code>src/discount.js</code> (or click <strong>Apply Guided Fix</strong>), and click <strong>Commit</strong>!",
+        "Real teams protect `main` so nobody pushes untested bugs straight to live users. Switch the branch dropdown to <code>feature/fix-discount-case</code>, fix <code>src/discount.js</code> (or click <strong>Apply Guided Fix</strong>), and click <strong>Commit</strong>.",
         "Making edits on a photocopy instead of writing directly on the master document."
       )}
       <div class="sb-card" style="margin-bottom:13px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -874,7 +874,7 @@ test('welcome10 lowercase ALSO gives 10% off', () => {
         document.getElementById("ghEditor").value = FIXED_DISCOUNT_JS;
         document.getElementById("ghCommitMsg").value = "Make WELCOME10 promo code case-insensitive";
         core.setSpotlight("#ghCommitBtn");
-        core.showToast("Applied the 1-line fix! Now click 'Commit changes'.", "success");
+        core.showToast("Applied the 1-line fix. Now click 'Commit changes'.", "success");
       });
     }
     document.getElementById("ghCommitBtn").addEventListener("click", () => {
@@ -884,7 +884,7 @@ test('welcome10 lowercase ALSO gives 10% off', () => {
       state.flags.committedFix = true;
       core.clearSpotlight();
       core.saveState();
-      core.showToast(first ? "Lesson 4 Complete! Fix committed to feature branch." : "Committed changes!", "success");
+      core.showToast(first ? "Lesson 4 Complete. Fix committed to feature branch." : "Committed changes.", "success");
       core.render();
     });
   }
@@ -905,7 +905,7 @@ test('welcome10 lowercase ALSO gives 10% off', () => {
     body.innerHTML = `
       ${core.coachBanner(
         "How GitHub Actions protects Pull Requests:",
-        "When you open a Pull Request, GitHub automatically runs your `ci.yml` workflow against your branch and attaches a green or red <strong>Status Check</strong> right inside the PR!",
+        "When you open a Pull Request, GitHub automatically runs your `ci.yml` workflow against your branch and attaches a green or red <strong>Status Check</strong> right inside the PR.",
         "Like an automated spelling & safety inspector signing off on your work before your boss clicks Merge."
       )}
       ${state.pullRequests.map((pr) => {
@@ -953,7 +953,7 @@ test('welcome10 lowercase ALSO gives 10% off', () => {
         state.flags.mergedPr = true;
         core.clearSpotlight();
         core.saveState();
-        core.showToast(first ? `Lesson 5 Complete! Merged PR #${pr.id} into main.` : `Merged PR #${pr.id}!`, "success");
+        core.showToast(first ? `Lesson 5 Complete. Merged PR #${pr.id} into main.` : `Merged PR #${pr.id}!`, "success");
         core.render();
       });
     });
@@ -965,7 +965,7 @@ test('welcome10 lowercase ALSO gives 10% off', () => {
 
     document.getElementById("viewHeader").innerHTML = `
       <div>
-        <h1>Repository Settings &mdash; Secrets &amp; Branch Protection</h1>
+        <h1>Repository Settings: Secrets &amp; Branch Protection</h1>
         <p>How GitHub keeps API keys encrypted ${core.termTip("Repository Secret")} and locks <code>main</code></p>
       </div>
       <div class="sb-view-actions">
@@ -978,7 +978,7 @@ test('welcome10 lowercase ALSO gives 10% off', () => {
     body.innerHTML = `
       ${core.coachBanner(
         "Keeping Secrets Safe in GitHub Actions:",
-        "Once you save a secret here, nobody (not even admins) can view its value again — workflows read it via <code>${{ secrets.NAME }}</code> and GitHub masks it as <code>***</code> in logs!",
+        "Once you save a secret here, nobody can view its value again. Workflows read it with <code>${{ secrets.NAME }}</code> and GitHub masks it as <code>***</code> in logs.",
         "Like putting a spare key in a one-way safe box that only your trusted robot can unlock."
       )}
       <div class="sb-two-col equal">
@@ -1019,7 +1019,7 @@ test('welcome10 lowercase ALSO gives 10% off', () => {
         <div class="sb-form-group"><label>Compare Branch -> Base Branch</label><input class="sb-input" value="feature/fix-discount-case -> main" disabled /></div>
         <div class="sb-form-group"><label>Pull Request Title</label><input class="sb-input" id="prTitleIn" value="Fix case-insensitive WELCOME10 promo code bug" /></div>
         <div class="sb-form-group"><label>Description</label><textarea class="sb-textarea" rows="3" id="prDescIn">Updated applyDiscount() to call .trim().toUpperCase() so lowercase 'welcome10' gives 10% off.</textarea></div>
-        ${!fixed ? `<div class="sb-decoder-box">Note: You haven't fixed <code>src/discount.js</code> on the feature branch yet, so the PR Status Check will show Failed until you fix it!</div>` : ""}
+        ${!fixed ? `<div class="sb-decoder-box">Note: You haven't fixed <code>src/discount.js</code> on the feature branch yet, so the PR Status Check will show Failed until you fix it.</div>` : ""}
       `,
       `<button class="sb-btn" id="cancelPr">Cancel</button><button class="sb-btn gh-btn-green" id="createPr">Create pull request</button>`
     );
@@ -1040,7 +1040,7 @@ test('welcome10 lowercase ALSO gives 10% off', () => {
       core.setSpotlight(fixed ? `[data-merge-pr='${id}']` : null);
       core.saveState();
       core.closeModal();
-      core.showToast(fixed ? `PR #${id} created! Status Check PASSED — click 'Squash and merge'.` : `PR #${id} created, but CI Check FAILED because the bug is still in src/discount.js.`, fixed ? "success" : "warn");
+      core.showToast(fixed ? `PR #${id} created. Status Check passed. Click 'Squash and merge'.` : `PR #${id} created, but the CI check failed because the bug is still in src/discount.js.`, fixed ? "success" : "warn");
       core.render();
     });
   }
@@ -1061,7 +1061,7 @@ test('welcome10 lowercase ALSO gives 10% off', () => {
       state.secrets.push({ name, updated: "Just now", usedBy: "Custom workflow secret" });
       core.saveState();
       core.closeModal();
-      core.showToast(`Encrypted secret ${name} saved!`, "success");
+      core.showToast(`Encrypted secret ${name} saved.`, "success");
       core.render();
     });
   }
@@ -1143,9 +1143,9 @@ test('welcome10 lowercase ALSO gives 10% off', () => {
           name: "Run automated discount & checkout tests",
           status: fixed ? "Passed" : "Failed",
           log: fixed
-            ? "Run npm test (API_KEY=***)\n  PASS  WELCOME10 uppercase gives 10% off (10ms)\n  PASS  welcome10 lowercase ALSO gives 10% off (7ms)\nPASS: 2 passed, 0 failed!"
+            ? "Run npm test (API_KEY=***)\n  PASS  WELCOME10 uppercase gives 10% off (10ms)\n  PASS  welcome10 lowercase ALSO gives 10% off (7ms)\nPASS: 2 passed, 0 failed."
             : "Run npm test (API_KEY=***)\n  PASS  WELCOME10 uppercase gives 10% off\n  FAIL  welcome10 lowercase ALSO gives 10% off\nAssertionError: expected 100 to be 90\nERROR: Process completed with exit code 1.",
-          decoder: fixed ? null : ["The bug is still unfixed on " + branch + ". Fix it on the feature branch and merge PR first!"]
+          decoder: fixed ? null : ["The bug is still unfixed on " + branch + ". Fix it on the feature branch and merge PR first."]
         },
         { name: "Upload HTML Test Report (if: always())", status: "Passed", log: "PASS: Uploaded test-report-node-20.zip." }
       ];
@@ -1158,7 +1158,7 @@ test('welcome10 lowercase ALSO gives 10% off', () => {
       core.saveState();
       core.showToast(
         fixed
-          ? (first ? `Lesson 6 Complete! Workflow #${id} PASSED all Matrix tests!` : `Workflow #${id} PASSED!`)
+          ? (first ? `Lesson 6 Complete. Workflow #${id} PASSED all Matrix tests.` : `Workflow #${id} PASSED.`)
           : `Workflow #${id} finished with failure (bug not yet merged on ${branch}).`,
         fixed ? "success" : "warn"
       );
@@ -1169,15 +1169,15 @@ test('welcome10 lowercase ALSO gives 10% off', () => {
   core = window.SandboxCore.create({
     storageKey: "gh_actions_sandbox_v1",
     toolName: "GitHub Actions",
-    introTitle: "Welcome to the GitHub Actions Interactive Sandbox",
-    introSubtitle: "Practice how real teams automate building, testing, and protecting code directly inside GitHub.",
+    introTitle: "GitHub Actions Sandbox Overview",
+    introSubtitle: "Practice how teams automate building, testing, and protecting code inside GitHub.",
     introCards: [
-      { title: "1. Workflow (ci.yml)", text: "A simple YAML recipe stored in `.github/workflows/` telling GitHub what steps to run.", color: "#0969da" },
-      { title: "2. Cloud Runners", text: "Fresh Linux/Windows/Mac computers that wake up on every push or Pull Request.", color: "#1f883d" },
-      { title: "3. Matrix Tests", text: "Runs your tests across multiple versions (like Node 18 and 20) at the same time.", color: "#8250df" },
-      { title: "4. Secrets & Status Checks", text: "Passwords stay hidden as `***`, and Pull Requests get green checkmarks before merging.", color: "#cf222e" }
+      { title: "1. Workflow (ci.yml)", text: "A YAML file in `.github/workflows/` listing the steps GitHub should run.", color: "#0969da" },
+      { title: "2. Cloud Runners", text: "Fresh Linux, Windows, or Mac machines that start on each push or Pull Request.", color: "#1f883d" },
+      { title: "3. Matrix Tests", text: "Runs your tests on multiple versions (Node 18 and 20) at the same time.", color: "#8250df" },
+      { title: "4. Secrets and Checks", text: "Passwords stay hidden as `***`, and Pull Requests show pass or fail checks before merge.", color: "#cf222e" }
     ],
-    introMission: "A promo code test failed in Run #42 because lowercase 'welcome10' didn't work. Follow the 7 short lessons at the bottom to read the logs, decode ci.yml, fix the code on a branch, merge your PR with a green check, and run a manual workflow!",
+    introMission: "A promo code test failed in Run #42 because lowercase 'welcome10' did not work. Follow the 7 lessons at the bottom to read the logs, check ci.yml, fix the code on a branch, merge your PR, and run a manual workflow.",
     terms: TERMS,
     quiz: QUIZ,
     createInitialState,

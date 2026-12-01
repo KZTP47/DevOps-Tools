@@ -87,8 +87,8 @@
       hub: "pipelines"
     },
     "Pipeline Artifact": {
-      plain: "Files saved by a Pipeline run — such as the compiled web app package, screenshots, or a Playwright HTML report — so humans and release stages can use them.",
-      analogy: "Like sealing the finished product and its inspection certificate inside a labeled box after it passes factory checks.",
+      plain: "Files saved by a Pipeline run, such as the built web app, screenshots, or a Playwright report. Other stages or teammates can download them later.",
+      analogy: "A labeled box holding the finished product and its test slip after factory checks.",
       realJob: "When a nightly test fails, QA downloads the playwright-html-report artifact to inspect screenshots and traces.",
       hub: "artifacts"
     },
@@ -111,9 +111,9 @@
       hub: "pipelines"
     },
     "Correlation ID": {
-      plain: "A unique tracking code attached to a single API request so developers can find the exact crash log among millions of server logs.",
-      analogy: "Like a FedEx package tracking number — instead of saying 'my package is lost', you give the exact ID and support finds it instantly.",
-      realJob: "Always paste the correlationId from failed test responses into your Bug report. Developers love testers who do this.",
+      plain: "A unique tracking code attached to one API request so developers can find the exact error in server logs.",
+      analogy: "A parcel tracking number. Instead of saying a package is lost, you give the ID so support finds it right away.",
+      realJob: "Include the correlationId from failed test responses in your bug report so developers can find the matching server log.",
       hub: "pipelines"
     }
   };
@@ -154,7 +154,7 @@ variables:
     },
     {
       id: "build",
-      label: "3. Stage 1: Build & Static Checks (Fail Fast!)",
+      label: "3. Stage 1: Build & Static Checks",
       code: `stages:
   - stage: BuildAndCheck
     displayName: '1. Install & Type Check'
@@ -198,9 +198,9 @@ variables:
             inputs:
               targetPath: 'playwright-report'
               artifact: 'playwright-html-report'`,
-      plainEnglish: "Runs automated Playwright tests against Staging, then uploads the JUnit XML summary to Azure DevOps's Tests tab AND saves screenshots/traces as a downloadable Artifact.",
-      analogy: "Running a crash-test robot and making sure the black-box flight recorder STILL saves its video even if the test crashes!",
-      whyItMatters: "LOOK AT `condition: succeededOrFailed()`! Without that line, Azure stops immediately when a test fails and NEVER uploads your failure report. Senior DevOps engineers always check for this line."
+      plainEnglish: "Runs automated Playwright tests against Staging, uploads the JUnit XML summary to the Tests tab, and saves screenshots and traces as a downloadable Artifact.",
+      analogy: "A crash test where the camera still saves its recording even when the test fails.",
+      whyItMatters: "Notice `condition: succeededOrFailed()`. Without it, Azure stops after a failed test and skips uploading the failure report."
     },
     {
       id: "deploy",
@@ -245,7 +245,7 @@ variables:
         "It automatically fixes failing unit tests."
       ],
       correctIndex: 1,
-      explanation: "By default, Azure Pipelines skips remaining steps as soon as a step fails. Adding `condition: succeededOrFailed()` guarantees you still get your failure screenshots, JUnit results, and traces when you need them most!"
+      explanation: "By default, Azure Pipelines skips later steps after a failure. Adding `condition: succeededOrFailed()` ensures screenshots, JUnit results, and traces still upload when tests fail."
     },
     {
       id: "q3",
@@ -256,7 +256,7 @@ variables:
         "Inside the Sprint Board User Story description."
       ],
       correctIndex: 1,
-      explanation: "Never commit secrets into Git repositories! Variable Groups in Pipelines > Library mask secret values in logs and safely inject them at runtime."
+      explanation: "Do not commit secrets into Git. Variable Groups in Pipelines > Library mask secret values in logs and pass them in at runtime."
     },
     {
       id: "q4",
@@ -289,7 +289,7 @@ variables:
         "To compile TypeScript code a second time."
       ],
       correctIndex: 1,
-      explanation: "Continuous Delivery automates everything up to Staging and keeps a human Approval Gate before Production — and if something still goes wrong after deploy, versioned Artifacts allow an instant Rollback."
+      explanation: "Continuous Delivery automates everything up to Staging and pauses at an Approval Gate before Production. If an issue happens after deploy, versioned Artifacts let you roll back quickly."
     }
   ];
 
@@ -309,7 +309,7 @@ export function mapShippingAddress(input: CheckoutAddressInput) {
     throw new Error("Street and city are required fields");
   }
 
-  // FIXED: Safely handle missing or null optional apartment field!
+  // FIXED: Safely handle missing or null optional apartment field.
   const cleanApartment = (input.apartment ?? "").trim();
 
   return {
@@ -337,7 +337,7 @@ export function mapShippingAddress(input: CheckoutAddressInput) {
     throw new Error("Street and city are required fields");
   }
 
-  // BUG: Crashes with TypeError when optional 'apartment' is undefined/null!
+  // BUG: Crashes with TypeError when optional 'apartment' is undefined/null.
   // Hint: Replace input.apartment.trim() with (input.apartment ?? "").trim()
   const cleanApartment = input.apartment.trim();
 
@@ -410,7 +410,7 @@ export function mapShippingAddress(input: CheckoutAddressInput) {
             {
               author: "Maya Chen (Product Owner)",
               date: "2026-11-30 09:15",
-              text: "Support got 14 customer tickets about this today. Please move this to Active and verify the fix in Sprint 12!"
+              text: "Support got 14 customer tickets about this today. Please move this to Active and verify the fix in Sprint 12."
             }
           ]
         },
@@ -454,7 +454,7 @@ export function mapShippingAddress(input: CheckoutAddressInput) {
             {
               author: "Sara Lind (Frontend)",
               date: "2026-11-30 14:20",
-              text: "Pushed CSS z-index and bottom-padding fix in PR #104. Ready for review!"
+              text: "Pushed CSS z-index and bottom-padding fix in PR #104. Ready for review."
             }
           ]
         },
@@ -548,7 +548,7 @@ export function mapShippingAddress(input: CheckoutAddressInput) {
           outcome: "Active",
           steps: [
             { action: "Add 1 item to cart and open Checkout page", expected: "Shipping Address form appears with Apartment marked '(Optional)'." },
-            { action: "Enter Name, Street, City, and Postal Code — leave Apartment empty", expected: "Client form validation allows clicking 'Place Order'." },
+            { action: "Enter Name, Street, City, and Postal Code, and leave Apartment empty", expected: "Client form validation allows clicking 'Place Order'." },
             { action: "Click 'Place Order' and check confirmation screen", expected: "API returns HTTP 201 Created and shows Order Confirmation number (NOT a crash/500 error)." }
           ]
         },
@@ -783,7 +783,7 @@ export default defineConfig({
           buildCheck: "Passed",
           approved: false,
           comments: [
-            { author: "Erik Holm (Tech Lead)", date: "2026-11-30 14:40", text: "Clean CSS fix! Waiting on 1 reviewer approval before squash merge." }
+            { author: "Erik Holm (Tech Lead)", date: "2026-11-30 14:40", text: "Clean CSS fix. Waiting on 1 reviewer approval before squash merge." }
           ],
           changedFiles: ["src/styles/cookie-banner.css"]
         }
@@ -850,10 +850,10 @@ Server Response Body:
 
     at /home/vsts/work/1/s/tests/checkout.spec.ts:28:26`,
               plainBreakdown: [
-                "Expected 201 / Received 500: The test expected 'Order Created' (201), but the backend crashed (500).",
-                "Cannot read properties of undefined (reading 'trim'): The code tried to trim spaces off 'apartment', even though the customer left it empty!",
-                "File location: src/checkoutMapper.ts line 19 — tells the developer the exact line to fix.",
-                "correlationId (corr-shop-501-a9f2): Include this tracking ID when filing the Bug!"
+                "Expected 201, Received 500: The test expected Order Created (201), but the server crashed (500).",
+                "Cannot read properties of undefined (reading 'trim'): The code tried to trim spaces from 'apartment' when it was empty.",
+                "File location: src/checkoutMapper.ts line 19. This is the exact line to fix.",
+                "correlationId (corr-shop-501-a9f2): Include this tracking ID when filing the bug."
               ]
             },
             {
@@ -985,7 +985,7 @@ Server Response Body:
           contents: [
             "dist/index.html (4.1 KB)",
             "dist/assets/app.4a7e0.js (409 KB)",
-            "manifest.json (Currently live on Production — Rollback target)"
+            "manifest.json (Currently live on Production, Rollback target)"
           ]
         }
       ]

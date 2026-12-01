@@ -5,9 +5,9 @@
 
   const TERMS = {
     "Jenkinsfile": {
-      plain: "A plain text file stored inside your Git repo that lists every Stage and Step Jenkins should run — called Pipeline-as-Code.",
-      analogy: "Like a laminated recipe card handed to the head chef so every meal is cooked the exact same way every day.",
-      realJob: "Because the Jenkinsfile lives in Git, teams review pipeline changes in Pull Requests instead of clicking secret buttons in a web form."
+      plain: "A text file in your Git repo that lists every Stage and Step Jenkins should run (Pipeline-as-Code).",
+      analogy: "A laminated recipe card so the kitchen prepares each order the same way every day.",
+      realJob: "Because the Jenkinsfile lives in Git, teams review pipeline changes in Pull Requests instead of editing settings by hand."
     },
     "Controller & Agent": {
       plain: "The Jenkins Controller is the manager server that schedules jobs and shows the web UI; Agents (Nodes) are separate worker computers that do the actual heavy building and testing.",
@@ -20,24 +20,24 @@
       realJob: "QA and DevOps engineers glance at Stage View every morning to check build health and click any red box to read its log."
     },
     "Console Output": {
-      plain: "The complete raw terminal text printed line-by-line while Jenkins executes a build — showing exact commands and error messages.",
-      analogy: "Like a car mechanic's diagnostic printout explaining which exact part failed.",
-      realJob: "Always scroll toward the bottom of Console Output to find `ERROR:` or `exit code 1` first."
+      plain: "The raw terminal text printed line by line while Jenkins runs a build, showing exact commands and error messages.",
+      analogy: "A mechanic's diagnostic printout showing which part failed.",
+      realJob: "Scroll toward the bottom of Console Output to find `ERROR:` or `exit code 1` first."
     },
     "Build with Parameters": {
-      plain: "A Jenkins form that lets a human pick options (like `ENVIRONMENT = STAGING` or `RUN_TESTS = true`) right before clicking Build.",
-      analogy: "Like picking coffee size and milk type before pressing Brew.",
+      plain: "A Jenkins form that lets you pick options (like `ENVIRONMENT = STAGING` or `RUN_TESTS = true`) before clicking Build.",
+      analogy: "Picking drink size and milk type before pressing Start.",
       realJob: "Lets QA testers trigger tests against DEV, TEST, or STAGING without editing any code."
     },
     "Jenkins Credentials": {
-      plain: "Jenkins' encrypted vault (`Manage Jenkins > Credentials`) where passwords, API keys, and SSH keys are stored safely and accessed via `credentials('my-id')`.",
-      analogy: "Like a locked key cabinet in the manager's office — workers borrow the key for one job, and Jenkins masks it as `****` in Console Output.",
-      realJob: "Never hardcode passwords in a Jenkinsfile; always use `withCredentials` or `environment { KEY = credentials('id') }`."
+      plain: "Jenkins' encrypted vault (`Manage Jenkins > Credentials`) where passwords, API keys, and SSH keys are stored safely and loaded with `credentials('my-id')`.",
+      analogy: "A locked key cabinet. Workers borrow a key for one job, and Jenkins hides it as `****` in Console Output.",
+      realJob: "Do not hardcode passwords in a Jenkinsfile. Use `withCredentials` or `environment { KEY = credentials('id') }`."
     },
     "Post Block (`post { always }`)": {
-      plain: "Special cleanup steps at the bottom of a Jenkinsfile that run AFTER all stages finish — `always` runs even if tests failed so JUnit reports still publish!",
-      analogy: "Like washing the dishes and filing the inspection slip even if the cake burned.",
-      realJob: "Putting `junit 'reports/*.xml'` inside `post { always { ... } }` ensures Jenkins shows exact test failure details."
+      plain: "Cleanup steps at the bottom of a Jenkinsfile that run after all stages finish. Putting steps inside `always` runs them even if a test fails so JUnit reports still publish.",
+      analogy: "Filing the inspection slip even when a test run fails.",
+      realJob: "Putting `junit 'reports/*.xml'` inside `post { always { ... } }` ensures Jenkins shows which test failed."
     },
     "Input Step (Approval Gate)": {
       plain: "A built-in Jenkins pause (`input message: 'Deploy to Production?'`) that waits for a real human to click **Proceed** or **Abort** before continuing.",
@@ -49,7 +49,7 @@
   const JENKINSFILE_BLOCKS = [
     {
       id: "agent",
-      label: "1. `pipeline` & `agent` — Who runs this job?",
+      label: "1. `pipeline` and `agent`: Who runs this job",
       code: `pipeline {
   agent { label 'linux-docker-agent' }
 
@@ -63,7 +63,7 @@
     },
     {
       id: "env",
-      label: "2. `environment` & `credentials()` — Safe secrets",
+      label: "2. `environment` and `credentials()`: Safe secrets",
       code: `  environment {
     DEPLOY_API_KEY = credentials('shopflow-deploy-key')
     APP_NAME = 'shopflow-web'
@@ -74,7 +74,7 @@
     },
     {
       id: "stages",
-      label: "3. `stages` — Build, Test & Archive",
+      label: "3. `stages`: Build, Test, and Archive",
       code: `  stages {
     stage('Checkout SCM') {
       steps { checkout scm }
@@ -91,7 +91,7 @@
     }
   }`,
       plain: "Runs four clear steps in order: downloads code from Git (`checkout scm`), installs & builds the app, runs automated tests, and saves the finished `dist/` files.",
-      analogy: "Assembly line stations 1, 2, 3, and 4 — if Station 3 fails, Station 4 doesn't ship broken goods.",
+      analogy: "Assembly line stations 1 to 4. If Station 3 fails, Station 4 does not ship broken goods.",
       why: "Each `stage(...)` automatically becomes a visual column in Jenkins Stage View."
     },
     {
@@ -109,9 +109,9 @@
     }
   }
 }`,
-      plain: "Pauses before Production until a human clicks **Proceed**, and `post { always { junit ... } }` guarantees test results ALWAYS appear in Jenkins even when a build fails!",
+      plain: "Pauses before Production until a human clicks **Proceed**, and `post { always { junit ... } }` guarantees test results ALWAYS appear in Jenkins even when a build fails.",
       analogy: "Checking with the supervisor before opening the doors, and always writing down the test score.",
-      why: "Combining `input` + `post { always }` is the gold standard of real enterprise Jenkinsfiles."
+      why: "Combining `input` and `post { always }` is standard practice in production Jenkinsfiles."
     }
   ];
 
@@ -125,7 +125,7 @@
     stage('Install & Build') { steps { sh 'npm ci && npm run build' } }
     stage('Automated Tests') {
       steps {
-        // BUG: Typo '--env=STAGNG' (missing letter I!) causes test script to fail!
+        // BUG: Typo '--env=STAGNG' (missing letter I.) causes test script to fail.
         sh 'npm test -- --env=STAGNG'
       }
     }
@@ -147,7 +147,7 @@
     stage('Install & Build') { steps { sh 'npm ci && npm run build' } }
     stage('Automated Tests') {
       steps {
-        // FIXED: Valid STAGING environment flag!
+        // FIXED: Valid STAGING environment flag.
         sh 'npm test -- --env=STAGING'
       }
     }
@@ -177,7 +177,7 @@
       options: [
         "The Controller manages the UI and scheduling, while Agents are worker computers that execute the heavy build and test steps.",
         "Agents delete the Controller after every build.",
-        "There is no difference — they are two words for Git branches."
+        "There is no difference. They are two words for Git branches."
       ],
       correctIndex: 0,
       explanation: "Offloading builds onto Linux, Windows, or Docker Agents keeps the Jenkins Controller fast, secure, and scalable."
@@ -244,7 +244,7 @@
         completedQuiz: false
       },
       nodes: [
-        { name: "Built-In Controller", role: "Manager (UI + Scheduler)", status: "Online", executors: "0 (Protected)", os: "Linux Server", note: "Directs agents — never runs heavy builds directly." },
+        { name: "Built-In Controller", role: "Manager (UI + Scheduler)", status: "Online", executors: "0 (Protected)", os: "Linux Server", note: "Directs agents and does not run heavy builds directly." },
         { name: "linux-docker-agent-01", role: "Worker Agent", status: "Online (Idle)", executors: "4 executors", os: "Ubuntu 24.04 + Docker", note: "Runs Node.js, Playwright & Docker builds." },
         { name: "win-qa-agent-02", role: "Worker Agent", status: "Online (Idle)", executors: "2 executors", os: "Windows Server 2022", note: "Runs Windows desktop & browser compatibility jobs." }
       ],
@@ -278,16 +278,16 @@ PASS: Compiled dist/ bundle cleanly in 34s.
 [Pipeline] stage (Automated Tests)
 + npm test -- --env=STAGNG
 Masking secret DEPLOY_API_KEY=****
-ERROR: Unknown environment 'STAGNG'! Valid values are: STAGING, TEST.
+ERROR: Unknown environment 'STAGNG'. Valid values are: STAGING, TEST.
 ERROR: script returned exit code 1
 [Pipeline] post (always)
 PASS: junit publisher recorded 0 passed, 1 configuration failure.
 Finished: FAILURE`,
           decoder: [
-            "Look at line: `+ npm test -- --env=STAGNG` — there is a typo! It says `STAGNG` instead of `STAGING`!",
-            "Because Stage 3 failed with `exit code 1`, Jenkins safely skipped Archive Artifacts and Production Deploy.",
-            "Notice `DEPLOY_API_KEY=****` — Jenkins Credentials masked the real key automatically.",
-            "Fix this typo inside Jenkinsfile Studio and run a fresh build!"
+            "Look at the command `+ npm test -- --env=STAGNG`. There is a typo: `STAGNG` is missing the letter `I`.",
+            "Because Stage 3 failed with `exit code 1`, Jenkins skipped Archive Artifacts and Production Deploy.",
+            "Note that `DEPLOY_API_KEY=****` is masked automatically by Jenkins Credentials.",
+            "Fix this typo in Jenkinsfile Studio and run a new build."
           ]
         },
         {
@@ -396,11 +396,11 @@ Finished: FAILURE`,
         title: "Trigger 'Build with Parameters' & Watch Stages Turn Green",
         done: state.flags.ranParamBuild,
         why: "Parameterized builds let testers and engineers choose target environments without touching pipeline code.",
-        coachNext: "Click 'Build with Parameters' in the top right -> pick `STAGING` -> click 'Start Build' and watch the stages execute live!",
+        coachNext: "Click 'Build with Parameters' in the top right -> pick `STAGING` -> click 'Start Build' and watch the stages execute live.",
         steps: [
           "Click 'Build with Parameters' in the header.",
           "Keep `ENVIRONMENT = STAGING` and `RUN_TESTS = true`, then click 'Start Build'.",
-          "Watch Stages 1 to 4 turn green and pause at the Stage 5 Approval Gate!"
+          "Watch Stages 1 to 4 turn green and pause at the Stage 5 Approval Gate."
         ],
         go: () => {
           state.activeView = "stageview";
@@ -415,10 +415,10 @@ Finished: FAILURE`,
         title: "Approve the Paused Jenkins `input` Production Gate",
         done: state.flags.approvedInputGate,
         why: "Jenkins `input` steps protect Production by waiting for a real human to review Staging results before clicking Proceed.",
-        coachNext: "In Stage View, click 'Proceed (Deploy to Production)' inside the yellow Approval Gate banner on your new build!",
+        coachNext: "In Stage View, click 'Proceed (Deploy to Production)' inside the yellow Approval Gate banner on your new build.",
         steps: [
           "Open Stage View after your fixed build reaches the amber 'Paused for Input' gate.",
-          "Click 'Proceed (Deploy to Production)' to finish the release green!"
+          "Click 'Proceed (Deploy to Production)' to finish the release green."
         ],
         go: () => {
           state.activeView = "stageview";
@@ -515,9 +515,9 @@ Finished: FAILURE`,
     const body = document.getElementById("viewBody");
     body.innerHTML = `
       ${core.coachBanner(
-        "Welcome to the Jenkins Dashboard!",
-        "Each row below is a <strong>Jenkins Job</strong> (an automated pipeline). The colored dot shows if the last build Passed (Green), Failed (Red), or is Paused waiting for Approval (Amber). Click <strong>shopflow-pipeline</strong> to inspect its Stage View!",
-        "Like a factory control screen showing whether each assembly line is running smoothly or needs attention."
+        "Jenkins Dashboard:",
+        "Each row below is a <strong>Jenkins Job</strong> (an automated pipeline). The colored dot shows if the last build Passed (Green), Failed (Red), or Paused for Approval (Amber). Click <strong>shopflow-pipeline</strong> to open its Stage View.",
+        "A factory status board showing which lines are running cleanly and which need attention."
       )}
       <div class="sb-table-wrap">
         <table class="sb-table">
@@ -557,7 +557,7 @@ Finished: FAILURE`,
       state.activeView = "stageview";
       core.clearSpotlight();
       core.saveState();
-      if (first) core.showToast("Lesson 1 Complete! Opened shopflow-pipeline Stage View.", "success");
+      if (first) core.showToast("Lesson 1 Complete. Opened shopflow-pipeline Stage View.", "success");
       core.render();
     });
     document.getElementById("dashRunShopflowBtn").addEventListener("click", () => openBuildParamModal(state));
@@ -572,8 +572,8 @@ Finished: FAILURE`,
     body.innerHTML = `
       ${core.coachBanner(
         "How to Read Jenkins Stage View:",
-        "Each row is one Build (`#14`, `#13`...), and each column is a Stage from your `Jenkinsfile`. Click the red <strong>Automated Tests</strong> cell in Build #14 to open its Console Output!",
-        "Like a relay race scorecard showing how fast each runner finished — and exactly who dropped the baton."
+        "Each row is one Build (`#14`, `#13`...), and each column is a Stage from your `Jenkinsfile`. Click the red <strong>Automated Tests</strong> cell in Build #14 to open its Console Output.",
+        "A relay race chart showing how long each runner took and where the baton was dropped."
       )}
 
       ${pausedBuild ? `
@@ -630,7 +630,7 @@ Finished: FAILURE`,
           const first = !state.flags.inspectedFailure;
           state.flags.inspectedFailure = true;
           core.clearSpotlight();
-          if (first) core.showToast("Lesson 2 Complete! Opened Console Output for Failed Build #14.", "success");
+          if (first) core.showToast("Lesson 2 Complete. Opened Console Output for Failed Build #14.", "success");
         }
         core.saveState();
         core.render();
@@ -647,7 +647,7 @@ Finished: FAILURE`,
         state.flags.approvedInputGate = true;
         core.clearSpotlight();
         core.saveState();
-        core.showToast(first ? `Lesson 6 Complete! Build #${pausedBuild.id} deployed to Production.` : `Build #${pausedBuild.id} deployed!`, "success");
+        core.showToast(first ? `Lesson 6 Complete. Build #${pausedBuild.id} deployed to Production.` : `Build #${pausedBuild.id} deployed.`, "success");
         core.render();
       });
     }
@@ -667,7 +667,7 @@ Finished: FAILURE`,
 
   function renderConsole(state) {
     const b = state.builds.find((x) => x.id === state.selectedBuildId) || state.builds[0];
-    renderHeader(state, `Console Output &mdash; Build #${b.id} ${core.termTip("Console Output")}`, `Status: ${b.status} &middot; Triggered by ${b.startedBy}`);
+    renderHeader(state, `Console Output: Build #${b.id} ${core.termTip("Console Output")}`, `Status: ${b.status} &middot; Triggered by ${b.startedBy}`);
     const body = document.getElementById("viewBody");
     body.innerHTML = `
       <div style="margin-bottom:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
@@ -677,7 +677,7 @@ Finished: FAILURE`,
       </div>
       ${state.coachMode && b.decoder ? `
         <div class="sb-decoder-box">
-          <strong>Plain-English Console Decoder (How to Spot the Bug Fast):</strong>
+          <strong>What this log means:</strong>
           <ul>${b.decoder.map((d) => `<li>${escapeHtml(d)}</li>`).join("")}</ul>
         </div>
       ` : ""}
@@ -698,8 +698,8 @@ Finished: FAILURE`,
     const body = document.getElementById("viewBody");
     body.innerHTML = `
       ${core.coachBanner(
-        "Fix the Jenkinsfile to Make Future Builds Turn Green!",
-        "Look at line 12 in the editor below: <code>sh 'npm test -- --env=STAGNG'</code> has a typo! Click <strong>Apply Guided Fix</strong> (or fix `STAGNG` -> `STAGING` yourself), then click <strong>Save Jenkinsfile</strong>.",
+        "Fix the Jenkinsfile to Make Future Builds Turn Green.",
+        "Look at line 12 in the editor below: <code>sh 'npm test -- --env=STAGNG'</code> has a typo. Click <strong>Apply Guided Fix</strong> (or fix `STAGNG` -> `STAGING` yourself), then click <strong>Save Jenkinsfile</strong>.",
         "Correcting a typo on the laminated kitchen recipe card so every future meal comes out right."
       )}
 
@@ -717,7 +717,7 @@ Finished: FAILURE`,
         <textarea class="sb-code-textarea" id="jkFileEditor" spellcheck="false" style="min-height:240px;">${escapeHtml(state.jenkinsfileText)}</textarea>
       </div>
 
-      <h3 style="font-size:15px;margin-bottom:10px;">Plain-English Jenkinsfile Decoder (Click any block)</h3>
+      <h3 style="font-size:15px;margin-bottom:10px;">Jenkinsfile Guide (Click any block)</h3>
       <div class="sb-two-col">
         <div class="sb-code-shell">
           <div class="sb-code-toolbar"><span>Declarative Pipeline Anatomy</span><span>Groovy DSL</span></div>
@@ -729,7 +729,7 @@ Finished: FAILURE`,
           `).join("")}
         </div>
         <div class="sb-card">
-          <div class="sb-kpi-label" style="margin-bottom:5px;">Plain-English Explanation</div>
+          <div class="sb-kpi-label" style="margin-bottom:5px;">What This Section Does</div>
           <h4 style="font-size:15.5px;color:var(--sb-accent);margin-bottom:9px;">${escapeHtml(blk.label)}</h4>
           <p style="margin-bottom:10px;"><strong>What it does:</strong> ${escapeHtml(blk.plain)}</p>
           <div class="term-popover-analogy" style="margin-bottom:10px;"><strong>Everyday Analogy:</strong> ${escapeHtml(blk.analogy)}</div>
@@ -743,7 +743,7 @@ Finished: FAILURE`,
       fixBtn.addEventListener("click", () => {
         document.getElementById("jkFileEditor").value = FIXED_JENKINSFILE;
         core.setSpotlight("#saveJkFileBtn");
-        core.showToast("Fixed 'STAGNG' -> 'STAGING'! Now click 'Save Jenkinsfile'.", "success");
+        core.showToast("Fixed 'STAGNG' -> 'STAGING'. Now click 'Save Jenkinsfile'.", "success");
       });
     }
 
@@ -754,9 +754,9 @@ Finished: FAILURE`,
         const first = !state.flags.fixedJenkinsfile;
         state.flags.fixedJenkinsfile = true;
         core.clearSpotlight();
-        core.showToast(first ? "Lesson 4 Complete! Jenkinsfile saved cleanly. Now trigger 'Build with Parameters'!" : "Jenkinsfile saved!", "success");
+        core.showToast(first ? "Lesson 4 Complete. Jenkinsfile saved cleanly. Now trigger 'Build with Parameters'." : "Jenkinsfile saved.", "success");
       } else {
-        core.showToast("Saved, but the typo 'STAGNG' is still present! Try 'Apply Guided Fix'.", "warn");
+        core.showToast("Saved, but the typo 'STAGNG' is still present. Try 'Apply Guided Fix'.", "warn");
       }
       core.saveState();
       core.render();
@@ -779,7 +779,7 @@ Finished: FAILURE`,
     body.innerHTML = `
       ${core.coachBanner(
         "Why doesn't Jenkins run builds directly on its main server?",
-        "If one bad script eats 100% CPU or crashes, you don't want the whole Jenkins dashboard to crash! So the <strong>Built-In Controller</strong> hands jobs off to separate <strong>Worker Agents</strong>.",
+        "If one bad script eats 100% CPU or crashes, you don't want the whole Jenkins dashboard to crash. So the <strong>Built-In Controller</strong> hands jobs off to separate <strong>Worker Agents</strong>.",
         "Like a restaurant manager standing at the counter handing orders to separate cooks at Grill Station and Salad Station.",
         `<button class="sb-btn sm primary" id="jkJumpCredsBtn">Inspect Credentials Vault -&gt;</button>`
       )}
@@ -816,7 +816,7 @@ Finished: FAILURE`,
     body.innerHTML = `
       ${core.coachBanner(
         "How Jenkins Hides Secrets:",
-        "Your `Jenkinsfile` only mentions the harmless ID <code>credentials('shopflow-deploy-key')</code>. Jenkins injects the real password at runtime and replaces it with <code>****</code> if anything prints it to Console Output!"
+        "Your `Jenkinsfile` only mentions the harmless ID <code>credentials('shopflow-deploy-key')</code>. Jenkins injects the real password at runtime and replaces it with <code>****</code> if anything prints it to Console Output."
       )}
       <div class="sb-table-wrap">
         <table class="sb-table">
@@ -839,12 +839,12 @@ Finished: FAILURE`,
   function openBuildParamModal(state) {
     const isFixed = hasJenkinsfileFix(state.jenkinsfileText);
     core.openModal(
-      "Build with Parameters — shopflow-pipeline",
+      "Build with Parameters: shopflow-pipeline",
       `
         <p style="font-size:13px;color:var(--sb-text-secondary);margin-bottom:12px;">
           Choose your <strong>Build Parameters</strong> ${core.termTip("Build with Parameters")} below.
           ${isFixed
-            ? "Your Jenkinsfile is fixed (<code>--env=STAGING</code>), so this build will pass Stages 1-4 and pause at the Production Approval Gate!"
+            ? "Your Jenkinsfile is fixed (<code>--env=STAGING</code>), so this build will pass Stages 1-4 and pause at the Production Approval Gate."
             : "Note: Your Jenkinsfile still contains the <code>STAGNG</code> typo, so Stage 3 will fail until you fix it in Jenkinsfile Studio."
           }
         </p>
@@ -913,15 +913,15 @@ Finished: FAILURE`,
         state.flags.ranParamBuild = true;
         core.setSpotlight("#jkProceedInputBtn");
         core.saveState();
-        core.showToast(first ? `Lesson 5 Complete! Build #${id} passed tests and is waiting at the Production Approval Gate!` : `Build #${id} waiting for Approval!`, "success");
+        core.showToast(first ? `Lesson 5 Complete. Build #${id} passed tests and is waiting at the Production Approval Gate.` : `Build #${id} waiting for Approval.`, "success");
       } else {
         b.stages[2] = { name: "Automated Tests", status: "Failed", time: "12s" };
         b.status = "Failed";
         b.duration = "46s";
         b.console += `\n+ npm test -- --env=STAGNG\nERROR: Unknown environment 'STAGNG'!\nERROR: script returned exit code 1\nFinished: FAILURE`;
-        b.decoder = ["Your Jenkinsfile still has the typo `STAGNG`. Fix it in Jenkinsfile Studio first!"];
+        b.decoder = ["Your Jenkinsfile still has the typo `STAGNG`. Fix it in Jenkinsfile Studio first."];
         core.saveState();
-        core.showToast(`Build #${id} failed on Automated Tests (fix the Jenkinsfile typo first!).`, "warn");
+        core.showToast(`Build #${id} failed on Automated Tests (fix the Jenkinsfile typo first.).`, "warn");
       }
       core.render();
     }, 2000);
@@ -930,15 +930,15 @@ Finished: FAILURE`,
   core = window.SandboxCore.create({
     storageKey: "jenkins_sandbox_v1",
     toolName: "Jenkins",
-    introTitle: "Welcome to the Jenkins Interactive Sandbox",
-    introSubtitle: "Practice how teams run self-hosted CI/CD pipelines using Jenkinsfiles, Stage View, Agents, Credentials, and Approval Gates.",
+    introTitle: "Jenkins Sandbox Overview",
+    introSubtitle: "Practice running self-hosted CI/CD pipelines with Jenkinsfiles, Stage View, Agents, Credentials, and Approval Gates.",
     introCards: [
-      { title: "1. Jenkinsfile (Recipe)", text: "A Pipeline-as-Code file saved in Git listing every Stage (Build -> Test -> Deploy).", color: "#d33833" },
-      { title: "2. Controller & Agents", text: "The Controller schedules jobs; separate Worker Agents run the heavy builds safely.", color: "#1d70b8" },
-      { title: "3. Stage View & Console", text: "Color-coded build scoreboard where clicking any red box shows the exact error log.", color: "#1ea653" },
-      { title: "4. Credentials & Input Gate", text: "Secrets stay masked as `****`, and Production pauses until a human clicks Proceed.", color: "#d9822b" }
+      { title: "1. Jenkinsfile", text: "A Pipeline-as-Code file in Git listing each stage (Build, Test, Deploy).", color: "#d33833" },
+      { title: "2. Controller and Agents", text: "The Controller schedules jobs, while Worker Agents run the builds.", color: "#1d70b8" },
+      { title: "3. Stage View and Console", text: "A build table where clicking any red cell opens the error log.", color: "#1ea653" },
+      { title: "4. Credentials and Input Gate", text: "Secrets stay masked as `****`, and Production waits until you click Proceed.", color: "#d9822b" }
     ],
-    introMission: "Build #14 failed because of a typo in the Jenkinsfile. Follow the 7 short lessons at the bottom to diagnose Console Output, explore Agents & Credentials, fix the Jenkinsfile, run a parameterized build, and approve Production deploy!",
+    introMission: "Build #14 failed because of a typo in the Jenkinsfile. Follow the 7 lessons at the bottom to check Console Output, view Agents and Credentials, fix the Jenkinsfile, run a parameterized build, and approve the Production deploy.",
     terms: TERMS,
     quiz: QUIZ,
     createInitialState,

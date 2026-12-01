@@ -226,7 +226,7 @@
         id: "l3",
         num: 3,
         hub: "Repos",
-        title: "Fix the bug safely on a Feature Branch (never on main!)",
+        title: "Fix the bug on a Feature Branch (not on main)",
         done: l3,
         why: "The 'main' branch is locked by Branch Policies so nobody can accidentally break the live website. Developers always copy code onto a Feature Branch first.",
         coachNext: "Go to Repos -> Files, switch Branch to 'feature/fix-optional-apartment', click 'Apply Guided Fix' (or edit line 19), and click Commit.",
@@ -301,7 +301,7 @@
         id: "l6",
         num: 6,
         hub: "Pipelines",
-        title: "Investigate a Failed CI Pipeline Run like a pro",
+        title: "Read a Failed CI Pipeline Run and Report the Bug",
         done: l6,
         why: "When overnight automated tests turn red, you open the Pipeline Tests tab, read the stack trace + correlationId, and log an actionable Bug.",
         coachNext: "Open Pipeline Run #501 (Failed), click the failed test in the Tests tab, read the Plain-English Error Decoder, and click 'Create Bug from Failed Test'.",
@@ -333,7 +333,7 @@
         steps: [
           "Click 'Run pipeline' in Pipelines to watch live animated CI stages execute.",
           "Open Pipelines -> Releases (Staging -> Approval Gate -> Production).",
-          "Click 'Approve & Deploy to Production' to ship v1.4.2 live (and optionally test Rollback!)."
+          "Click 'Approve & Deploy to Production' to release v1.4.2. You can also test Rollback afterward."
         ],
         spotlight: "#approveProdReleaseBtn",
         go: () => {
@@ -351,7 +351,7 @@
         title: "Complete the 6-Question Plain-English Mastery Check",
         done: l8,
         why: "Testing yourself locks in the mental model so when you open real Azure DevOps on the job, every single button feels familiar.",
-        coachNext: "Click 'Glossary & Quiz' in the top bar, switch to the Quick Mastery Quiz tab, and answer all 6 questions!",
+        coachNext: "Click 'Glossary & Quiz' in the top bar, open the Quiz tab, and answer all 6 questions.",
         steps: [
           "Click 'Glossary & Quiz' in the top right.",
           "Switch to the 'Quick Mastery Quiz' tab.",
@@ -390,10 +390,10 @@
     if (!nextLesson) {
       bar.innerHTML = `
         <div class="coach-bar-left">
-          <span class="coach-step-pill complete">All 8/8 Lessons Complete</span>
+          <span class="coach-step-pill complete">8/8 Done</span>
           <div class="coach-bar-text">
-            <strong>Sandbox Mastered!</strong> You have completed the full Boards -> Test Plans -> Repos -> PR -> Pipelines -> Releases workflow.
-            <div class="coach-bar-sub">Feel free to experiment freely, test Rollback, toggle Coach Mode OFF for pure ADO UI, or reset anytime.</div>
+            <strong>All lessons completed.</strong> You finished the full Boards, Test Plans, Repos, PR, Pipelines, and Releases workflow.
+            <div class="coach-bar-sub">You can keep practicing, turn Coach OFF for the plain tool view, or press Reset Sandbox to start over.</div>
           </div>
         </div>
         <div class="coach-bar-actions">
@@ -417,7 +417,7 @@
         </div>
       </div>
       <div class="coach-bar-actions">
-        <button class="pill-btn primary" id="coachHighlightBtn">Show Me Where to Click</button>
+        <button class="pill-btn primary" id="coachHighlightBtn">Show Where to Click</button>
         ${"speechSynthesis" in window ? `<button class="pill-btn" id="coachReadBtn" title="Read this step out loud">Read Aloud</button>` : ""}
         <button class="pill-btn" id="coachWhyBtn">Why?</button>
         <button class="pill-btn" id="coachAllLessonsBtn">All Lessons (${doneCount}/${lessons.length})</button>
@@ -426,7 +426,7 @@
 
     document.getElementById("coachHighlightBtn").addEventListener("click", () => {
       nextLesson.go();
-      showToast(`Highlighted Lesson ${nextLesson.num}: follow the pulsing blue box!`);
+      showToast(`Lesson ${nextLesson.num}: Click the highlighted item.`);
     });
     const readBtn = document.getElementById("coachReadBtn");
     if (readBtn) {
@@ -478,7 +478,7 @@
     body.innerHTML = `
       <div style="margin-bottom:14px;">
         <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;">
-          <strong>Zero-to-Hero Progress</strong>
+          <strong>Lesson Progress</strong>
           <span>${pct}% Complete (${doneCount}/${lessons.length})</span>
         </div>
         <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
@@ -491,7 +491,7 @@
           </h4>
           <p>${escapeHtml(m.why)}</p>
           <ol>${m.steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
-          ${!m.done ? `<div style="margin-top:9px;"><button class="mini-btn primary" data-mission-go="${m.id}">Take Me There &amp; Highlight -&gt;</button></div>` : ""}
+          ${!m.done ? `<div style="margin-top:9px;"><button class="mini-btn primary" data-mission-go="${m.id}">Go to Step -&gt;</button></div>` : ""}
         </div>
       `).join("")}
     `;
@@ -697,7 +697,7 @@
 
     document.getElementById("viewHeader").innerHTML = `
       <div class="view-title-group">
-        <h1>Project Overview &mdash; ShopFlow-WebApp</h1>
+        <h1>Project Overview: ShopFlow-WebApp</h1>
         <p>LearnDevOpsOrg &middot; Agile Delivery, Git Collaboration, Automated Testing &amp; Release Governance</p>
       </div>
       <div class="view-actions">
@@ -723,7 +723,7 @@
       body.innerHTML = `
         ${tabsHtml}
         <div class="card" style="max-width:880px;">
-          <h2 style="font-size:18px;margin-bottom:10px;">ShopFlow-WebApp &mdash; Team Handbook (Wiki)</h2>
+          <h2 style="font-size:18px;margin-bottom:10px;">ShopFlow-WebApp Team Handbook (Wiki)</h2>
           <p style="color:var(--text-secondary);margin-bottom:14px;">
             In real companies, Azure DevOps includes a built-in <strong>Wiki</strong> so new teammates can understand how the project works on Day 1 without hunting through old emails.
           </p>
@@ -738,7 +738,7 @@
           <ol style="padding-left:20px;font-size:13px;line-height:1.7;color:var(--text-secondary);">
             <li><strong>Plan (Boards):</strong> Pick a User Story from Sprint 12 and read its Acceptance Criteria.</li>
             <li><strong>Verify (Test Plans):</strong> Execute step-by-step Test Cases and file Bugs with clear Repro Steps.</li>
-            <li><strong>Code (Repos):</strong> Create or switch to a feature branch (never edit <code>main</code> directly!) and commit your fix.</li>
+            <li><strong>Code (Repos):</strong> Create or switch to a feature branch (never edit <code>main</code> directly.) and commit your fix.</li>
             <li><strong>Review (Pull Requests):</strong> Open a Pull Request linked to the Work Item, inspect the red/green Diff, get Approval, and Squash Merge.</li>
             <li><strong>Automate (Pipelines):</strong> Azure Pipelines automatically builds the app, runs Playwright tests, and stores build files in Artifacts.</li>
             <li><strong>Release (Approval Gate):</strong> Changes deploy automatically to <code>STAGING</code>, then pause for a human Approval Gate before going live to <code>PRODUCTION</code>.</li>
@@ -761,7 +761,7 @@
         ${tabsHtml}
         ${coachBanner(
           "Start Here (Zero Experience Needed):",
-          `Azure DevOps is one workspace with 5 connected rooms that take an idea all the way to live customers. Click any station in the map below to jump straight there, or follow the bottom <strong>Coach Bar</strong> step-by-step (${doneCount}/8 lessons done). Click any blue <code>?</code> icon anywhere to get a plain-English explanation!`,
+          `Azure DevOps is one workspace with 5 connected rooms that take an idea all the way to live customers. Click any station in the map below to jump straight there, or follow the bottom <strong>Coach Bar</strong> step-by-step (${doneCount}/8 lessons done). Click any blue <code>?</code> icon anywhere to get a plain-English explanation.`,
           "Think of Azure DevOps like a well-run restaurant: Boards = order tickets, Repos = recipe vault, Pipelines = automated quality conveyor belt, Test Plans = taste-test checklist, Artifacts = sealed delivery boxes."
         )}
 
@@ -853,7 +853,7 @@
                 </tr>
                 <tr>
                   <td><strong>3. CI Verification</strong></td>
-                  <td>Re-run Pipeline on <code>main</code> &mdash; automated test turns Green!</td>
+                  <td>Re-run Pipeline on <code>main</code> so the automated test turns green.</td>
                   <td><span class="badge ${state.pipelineRuns.some((r) => r.branch === "main" && r.suite === "Full Regression" && r.status === "Succeeded") ? "passed" : "neutral"}">${state.pipelineRuns.some((r) => r.branch === "main" && r.suite === "Full Regression" && r.status === "Succeeded") ? "Green on main" : "Not re-run yet"}</span></td>
                 </tr>
                 <tr>
@@ -922,7 +922,7 @@
   function renderBoards() {
     document.getElementById("viewHeader").innerHTML = `
       <div class="view-title-group">
-        <h1>Boards &mdash; Sprint 12 ${termTip("Sprint")}</h1>
+        <h1>Boards: Sprint 12 ${termTip("Sprint")}</h1>
         <p>Area Path ${termTip("Area Path")}: ShopFlow &middot; Iteration Path ${termTip("Iteration Path")}: Sprint 12 (Nov 23 - Dec 4)</p>
       </div>
       <div class="view-actions">
@@ -1170,7 +1170,7 @@
       if (!state.flags.movedOrCommentedStory) {
         state.flags.movedOrCommentedStory = true;
         activeSpotlightSelector = null;
-        showToast("Lesson 1 Complete! You moved User Story #101 to " + targetState + ".", "success");
+        showToast("Lesson 1 Complete. You moved User Story #101 to " + targetState + ".", "success");
       } else {
         showToast(`Moved #${id} to ${targetState}`, "success");
       }
@@ -1185,7 +1185,7 @@
   function renderRepos() {
     document.getElementById("viewHeader").innerHTML = `
       <div class="view-title-group">
-        <h1>Repos &mdash; ShopFlow-WebApp</h1>
+        <h1>Repos: ShopFlow-WebApp</h1>
         <p>Git Repository &middot; <strong>Branch Policies</strong> ${termTip("Branch Policy")} protect <code>main</code> (PR + Build Check + Linked Work Item + Approval)</p>
       </div>
       <div class="view-actions">
@@ -1217,7 +1217,7 @@
         ${tabsHtml}
         ${coachBanner(
           "Why can't you edit 'main' directly?",
-          `In real teams, <code>main</code> is the live master code protected by <strong>Branch Policies</strong> ${termTip("Branch Policy")}. Switch the Branch dropdown below to <code>feature/fix-optional-apartment</code> ${termTip("Branch")} to unlock the editor, apply the fix, and Commit!`,
+          `In real teams, <code>main</code> is the live master code protected by <strong>Branch Policies</strong> ${termTip("Branch Policy")}. Switch the Branch dropdown below to <code>feature/fix-optional-apartment</code> ${termTip("Branch")} to unlock the editor, apply the fix, and Commit.`,
           "Photocopying a master recipe onto your own worksheet before testing a new ingredient."
         )}
 
@@ -1244,7 +1244,7 @@
             ${state.coachMode ? `
               <div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--border);font-size:12px;color:var(--text-secondary);">
                 <strong>Where is the checkout bug?</strong><br/>
-                Look at <code>src/checkoutMapper.ts</code> line 19: <code>input.apartment.trim()</code> crashes when a customer leaves Apartment empty. Change it to <code>(input.apartment ?? "").trim()</code>!
+                Look at <code>src/checkoutMapper.ts</code> line 19: <code>input.apartment.trim()</code> crashes when a customer leaves Apartment empty. Change it to <code>(input.apartment ?? "").trim()</code>.
               </div>
             ` : ""}
           </div>
@@ -1286,13 +1286,13 @@
           document.getElementById("commitMsgInput").value = "Fix null-safe optional apartment mapping (#101)";
           activeSpotlightSelector = "#commitFileBtn";
           applySpotlight();
-          showToast("Applied the 1-line null-safe fix! Now click 'Commit' to save it to your branch.", "success");
+          showToast("Applied the 1-line null-safe fix. Now click 'Commit' to save it to your branch.", "success");
         });
       }
 
       document.getElementById("commitFileBtn").addEventListener("click", () => {
         if (state.selectedBranch === "main") {
-          showToast("Blocked by Branch Policy: You cannot commit directly to main! Switch to a feature branch.", "warn");
+          showToast("Blocked by Branch Policy: You cannot commit directly to main. Switch to a feature branch.", "warn");
           return;
         }
         const newContent = document.getElementById("codeEditorArea").value;
@@ -1311,7 +1311,7 @@
         saveState();
         showToast(
           firstCommit
-            ? `Lesson 3 Complete! Committed safely to ${state.selectedBranch}. Next: open a Pull Request!`
+            ? `Lesson 3 Complete. Committed safely to ${state.selectedBranch}. Next: open a Pull Request.`
             : `Committed to ${state.selectedBranch}!`,
           "success"
         );
@@ -1405,7 +1405,7 @@
         )}
 
         ${state.pullRequests.map((pr) => {
-          // Compute real live diff against main!
+          // Compute real live diff against main.
           const srcFiles = state.repoFiles[pr.sourceBranch] || {};
           const mainFiles = state.repoFiles.main || {};
           const diffFiles = (pr.changedFiles && pr.changedFiles.length)
@@ -1487,7 +1487,7 @@
                 `).join("")}
                 ${pr.status === "Active" ? `
                   <div style="display:flex;gap:6px;margin-top:6px;">
-                    <input class="input" data-pr-comment-input="${pr.id}" placeholder="Leave a code review comment (e.g. Looks clean, nice null-safety!)..." style="flex:1;padding:5px 9px;font-size:12px;" />
+                    <input class="input" data-pr-comment-input="${pr.id}" placeholder="Leave a code review comment (e.g. Looks clean, nice null-safety.)..." style="flex:1;padding:5px 9px;font-size:12px;" />
                     <button class="mini-btn" data-pr-comment-btn="${pr.id}">Comment</button>
                   </div>
                 ` : ""}
@@ -1532,14 +1532,14 @@
           const pr = state.pullRequests.find((p) => p.id === Number(btn.dataset.completePr));
           if (!pr) return;
           if (!pr.approved) {
-            showToast("Branch Policy requires at least 1 reviewer approval first! Click 'Approve PR'.", "warn");
+            showToast("Branch Policy requires at least 1 reviewer approval first. Click 'Approve PR'.", "warn");
             return;
           }
           pr.status = "Completed";
           if (state.repoFiles[pr.sourceBranch]) {
             Object.assign(state.repoFiles.main, state.repoFiles[pr.sourceBranch]);
           }
-          // Link PR back onto Work Items for real traceability!
+          // Link PR back onto Work Items for real traceability.
           pr.linkedWorkItemIds.forEach((wid) => {
             const wi = state.workItems.find((w) => w.id === wid);
             if (wi) {
@@ -1561,8 +1561,8 @@
           saveState();
           showToast(
             firstMerge
-              ? `Lesson 4 Complete! PR #${pr.id} merged into main via Squash Commit.`
-              : `PR #${pr.id} merged into main!`,
+              ? `Lesson 4 Complete. PR #${pr.id} merged into main via Squash Commit.`
+              : `PR #${pr.id} merged into main.`,
             "success"
           );
           render();
@@ -1583,7 +1583,7 @@
   function renderPipelines() {
     document.getElementById("viewHeader").innerHTML = `
       <div class="view-title-group">
-        <h1>Pipelines &mdash; ShopFlow-CI-CD ${termTip("CI/CD Pipeline")}</h1>
+        <h1>Pipelines: ShopFlow-CI-CD ${termTip("CI/CD Pipeline")}</h1>
         <p>Automated Build, Playwright E2E/API Tests, Secret Library &amp; Approval-Gated Releases</p>
       </div>
       <div class="view-actions">
@@ -1608,7 +1608,7 @@
         ${tabsHtml}
         ${coachBanner(
           "What is a Pipeline Run?",
-          `Every row below is one execution of the automated factory robot defined in <code>azure-pipelines.yml</code>. Click Failed Run <strong>#501</strong> to practice reading real console logs and stack traces, or click <strong>Run pipeline</strong> to watch a live run!`,
+          `Every row below is one execution of the automated factory robot defined in <code>azure-pipelines.yml</code>. Click Failed Run <strong>#501</strong> to practice reading real console logs and stack traces, or click <strong>Run pipeline</strong> to watch a live run.`,
           "Like checking security camera footage and quality inspection reports for every batch leaving the factory."
         )}
         <table class="ado-table">
@@ -1649,7 +1649,7 @@
         ${tabsHtml}
         ${coachBanner(
           "Continuous Delivery: Staging -> Human Approval Gate -> Production",
-          `Notice how <strong>Staging</strong> deploys automatically for testing, then pauses at a human <strong>Approval Gate</strong> ${termTip("Approval Gate")} before touching live customers in <strong>Production</strong>. If a release ever misbehaves live, click <strong>Rollback</strong> ${termTip("Rollback")} to revert instantly!`,
+          `Notice how <strong>Staging</strong> deploys automatically for testing, then pauses at a human <strong>Approval Gate</strong> ${termTip("Approval Gate")} before touching live customers in <strong>Production</strong>. If a release ever misbehaves live, click <strong>Rollback</strong> ${termTip("Rollback")} to revert instantly.`,
           "Like testing a new dish in the kitchen (Staging), getting the head chef's thumbs-up (Approval Gate), and only then serving it to guests (Production)."
         )}
 
@@ -1747,7 +1747,7 @@
             });
             state.flags.triggeredAndApprovedRelease = true;
             saveState();
-            showToast(`Lesson 7 Complete! Release ${rel.version} is now live in Production.`, "success");
+            showToast(`Lesson 7 Complete. Release ${rel.version} is now live in Production.`, "success");
             render();
           }, 1400);
         });
@@ -1767,7 +1767,7 @@
             deployedBy: "You (Learner)"
           });
           saveState();
-          showToast("Rolled back Production safely to v1.4.1! Customers are protected.", "warn");
+          showToast("Rolled back Production safely to v1.4.1. Customers are protected.", "warn");
           render();
         });
       }
@@ -1785,7 +1785,7 @@
         ${tabsHtml}
         ${coachBanner(
           "Secrets Hygiene: Why Pipelines > Library Exists",
-          `<strong>NEVER</strong> paste passwords or API keys into Git files! Instead, teams store them in <strong>Variable Groups</strong> ${termTip("Variable Group")} here in Library (often linked to Azure Key Vault). Secret values are locked and replaced with <code>********</code> inside logs.`,
+          `<strong>NEVER</strong> paste passwords or API keys into Git files. Instead, teams store them in <strong>Variable Groups</strong> ${termTip("Variable Group")} here in Library (often linked to Azure Key Vault). Secret values are locked and replaced with <code>********</code> inside logs.`,
           "Putting your house key in a locked wall safe instead of taping it onto your front door."
         )}
 
@@ -1838,7 +1838,7 @@
         ${tabsHtml}
         ${coachBanner(
           "Interactive azure-pipelines.yml Translator",
-          `<strong>YAML</strong> ${termTip("YAML")} looks scary at first, but it is just a numbered checklist for a cloud robot! <strong>Click any section on the left</strong> to read a crystal-clear plain-English translation on the right (${state.yamlBlocksRead.length}/${DATA.YAML_BLOCKS.length} sections explored).`
+          `<strong>YAML</strong> ${termTip("YAML")} is a simple indented checklist for a cloud server. <strong>Click any section on the left</strong> to read what it does on the right (${state.yamlBlocksRead.length}/${DATA.YAML_BLOCKS.length} sections read).`
         )}
 
         <div class="yaml-grid">
@@ -1883,7 +1883,7 @@
             state.flags.inspectedYaml = true;
             if (!wasDone && state.flags.inspectedLibrary) {
               activeSpotlightSelector = null;
-              showToast("Lesson 5 Complete! You inspected Secrets Library and decoded azure-pipelines.yml.", "success");
+              showToast("Lesson 5 Complete. You inspected Secrets Library and decoded azure-pipelines.yml.", "success");
             }
           }
           saveState();
@@ -1905,7 +1905,7 @@
         <div class="card" style="margin-bottom:15px;">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:13px;">
             <div>
-              <h3 style="font-size:16px;">Run #${run.id} &mdash; ${escapeHtml(run.commitMsg)} <span class="badge ${run.status.toLowerCase()}" style="margin-left:5px;">${escapeHtml(run.status)}</span></h3>
+              <h3 style="font-size:16px;">Run #${run.id}: ${escapeHtml(run.commitMsg)} <span class="badge ${run.status.toLowerCase()}" style="margin-left:5px;">${escapeHtml(run.status)}</span></h3>
               <div style="font-size:12.5px;color:var(--text-secondary);">Branch: <code>${escapeHtml(run.branch)}</code> &middot; Env: <strong>${escapeHtml(run.env)}</strong> &middot; Suite: <strong>${escapeHtml(run.suite)}</strong> &middot; Artifact ${termTip("Pipeline Artifact")}: <code>playwright-html-report</code></div>
             </div>
             <button class="pill-btn" id="backToRunsBtn">&lt;- All Runs</button>
@@ -1924,13 +1924,13 @@
             `).join("")}
           </div>
 
-          <div style="font-size:12px;font-weight:700;color:var(--text-secondary);margin-bottom:6px;">Stage Console Logs &mdash; ${escapeHtml(selectedStage.name)}</div>
+          <div style="font-size:12px;font-weight:700;color:var(--text-secondary);margin-bottom:6px;">Stage Console Logs: ${escapeHtml(selectedStage.name)}</div>
           <div class="terminal-log">${formatLogsHtml(selectedStage.logs)}</div>
         </div>
 
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
-            <h3 style="font-size:15px;">Tests Tab (Parsed from JUnit XML ${termTip("JUnit XML")}) &mdash; <span style="color:var(--success);">${passedCount} Passed</span> / <span style="color:var(--danger);">${failedCount} Failed</span></h3>
+            <h3 style="font-size:15px;">Tests Tab (JUnit XML ${termTip("JUnit XML")}): <span style="color:var(--success);">${passedCount} Passed</span>, <span style="color:var(--danger);">${failedCount} Failed</span></h3>
             <span style="font-size:12px;color:var(--text-secondary);">Pass Rate: ${run.testResults.length ? Math.round((passedCount / run.testResults.length) * 100) : 0}%</span>
           </div>
 
@@ -1968,7 +1968,7 @@
                     <div class="terminal-log" style="max-height:170px;margin-bottom:10px;">${escapeHtml(selectedTest.stackTrace)}</div>
                     ${state.coachMode && selectedTest.plainBreakdown && selectedTest.plainBreakdown.length ? `
                       <div class="error-decoder-box">
-                        <strong>Plain-English Error Decoder (How to Read This Without Panicking):</strong>
+                        <strong>What this error means:</strong>
                         <ul>
                           ${selectedTest.plainBreakdown.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}
                         </ul>
@@ -1976,7 +1976,7 @@
                     ` : ""}
                     <button class="pill-btn primary" id="createBugFromPipeBtn">+ Create Bug from Failed Test</button>
                   ` : `
-                    <p style="font-size:13px;color:var(--text-secondary);">This test passed cleanly in ${escapeHtml(selectedTest.duration)}. ${failedCount > 0 ? "Click the red Failed test on the left to practice error triage!" : "All tests in this run are green!"}</p>
+                    <p style="font-size:13px;color:var(--text-secondary);">This test passed cleanly in ${escapeHtml(selectedTest.duration)}. ${failedCount > 0 ? "Click the red Failed test on the left to practice error triage." : "All tests in this run are green."}</p>
                   `}
                 ` : ""}
               </div>
@@ -2031,7 +2031,7 @@
   function renderTestPlans() {
     document.getElementById("viewHeader").innerHTML = `
       <div class="view-title-group">
-        <h1>Test Plans &mdash; Release 1.4 Quality Verification</h1>
+        <h1>Test Plans: Release 1.4 Verification</h1>
         <p>Requirement-based Suites ${termTip("Requirement-based Suite")}, Manual Test Runner &amp; Automated Coverage</p>
       </div>
       <div class="view-actions">
@@ -2088,7 +2088,7 @@
         ${tabsHtml}
         ${coachBanner(
           "Define vs. Execute in Azure Test Plans:",
-          `<strong>Define</strong> is where you design step-by-step test checklists. <strong>Execute</strong> launches the interactive <strong>Test Runner</strong> where you mark steps Pass or Fail — and if a step fails, Azure pre-fills a Bug ticket with every step automatically!`,
+          `<strong>Define</strong> is where you write step-by-step test checklists. <strong>Execute</strong> opens the <strong>Test Runner</strong> where you mark steps Pass or Fail. If a step fails, Azure pre-fills a Bug ticket with those steps.`,
           "Like an airplane pilot's pre-flight checklist: first you write the checklist (Define), then you walk through each item before takeoff (Execute)."
         )}
         <div class="split-layout">
@@ -2187,7 +2187,7 @@
   function renderArtifacts() {
     document.getElementById("viewHeader").innerHTML = `
       <div class="view-title-group">
-        <h1>Artifacts &mdash; Build Packages &amp; Test Evidence ${termTip("Pipeline Artifact")}</h1>
+        <h1>Artifacts: Build Packages &amp; Test Reports ${termTip("Pipeline Artifact")}</h1>
         <p>Immutable versioned outputs produced by Azure Pipelines for Release deployment and QA debugging</p>
       </div>
     `;
@@ -2196,8 +2196,8 @@
     body.innerHTML = `
       ${coachBanner(
         "What are Artifacts?",
-        "When a Pipeline finishes, the temporary cloud computer is deleted! Anything you want to keep — like the compiled website package (for Staging/Production) or failure screenshots & traces — is saved here as a versioned <strong>Artifact</strong>.",
-        "Like saving a sealed, date-stamped delivery box so you can deploy the exact same tested build to Staging and Production — or roll back to yesterday's box."
+        "When a Pipeline finishes, the temporary cloud computer is deleted. Files you need to keep (like the built website package, failure screenshots, or traces) are saved here as versioned <strong>Artifacts</strong>.",
+        "Like saving a labeled box so you can deploy the exact tested build to Staging and Production, or roll back to an older version."
       )}
 
       <div class="card" style="padding:0;overflow-x:auto;">
@@ -2258,47 +2258,47 @@
 
   function openWelcomeIntroModal() {
     openModal(
-      "Welcome to the Azure DevOps Interactive Sandbox",
+      "Azure DevOps Sandbox Overview",
       `
         <p style="font-size:14px;margin-bottom:8px;">
-          <strong>Never touched Azure DevOps before?</strong> You are in the exact right place.
+          <strong>New to Azure DevOps?</strong> Start here.
         </p>
         <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">
-          This is a 100% safe, realistic practice copy of Microsoft Azure DevOps running locally in your browser.
-          Nothing is sent online, you cannot break anything, and you can press <strong>Reset Sandbox</strong> anytime.
+          This is a local practice version of Microsoft Azure DevOps running in your browser.
+          Nothing goes online. You cannot break anything, and you can press <strong>Reset Sandbox</strong> anytime.
         </p>
         <div style="font-size:12.5px;font-weight:700;color:var(--ado-blue);text-transform:uppercase;margin-bottom:6px;">
-          The 30-Second Mental Model (The Restaurant Kitchen Analogy)
+          Quick Overview (5 Main Areas)
         </div>
         <div class="intro-grid">
           <div class="intro-card" style="border-top-color:var(--hub-boards);">
-            <h4>1. Boards = Order Ticket Wall</h4>
-            <p>Shows what features (User Stories), work steps (Tasks), and broken things (Bugs) the team is handling this Sprint.</p>
+            <h4>1. Boards (Task Board)</h4>
+            <p>Shows what features (User Stories), work steps (Tasks), and problems (Bugs) the team is working on this Sprint.</p>
           </div>
           <div class="intro-card" style="border-top-color:var(--hub-repos);">
-            <h4>2. Repos = Safe Recipe Vault</h4>
+            <h4>2. Repos (Code Storage)</h4>
             <p>Stores all code. You edit on a separate copy (Branch), then open a Pull Request so teammates check your diff before merging into main.</p>
           </div>
           <div class="intro-card" style="border-top-color:var(--hub-pipelines);">
-            <h4>3. Pipelines = Automated Robot</h4>
-            <p>Runs automatically on every change: builds the app, runs Playwright tests, deploys to Staging, and waits for a Human Approval Gate before Production.</p>
+            <h4>3. Pipelines (Automated Checks)</h4>
+            <p>Runs automatically on code changes. Builds the app, runs Playwright tests, deploys to Staging, and waits for approval before Production.</p>
           </div>
           <div class="intro-card" style="border-top-color:var(--hub-testplans);">
-            <h4>4. Test Plans = Quality Checklist</h4>
-            <p>Step-by-step verification linked to User Stories. Failing a step pre-fills a Bug report automatically.</p>
+            <h4>4. Test Plans (Checklists)</h4>
+            <p>Step-by-step test checklists linked to User Stories. Failing a step pre-fills a Bug report for you.</p>
           </div>
           <div class="intro-card" style="border-top-color:var(--hub-artifacts);">
-            <h4>5. Artifacts = Sealed Delivery Boxes</h4>
-            <p>Saves versioned build bundles &amp; test failure screenshots so teams can deploy cleanly or roll back in seconds.</p>
+            <h4>5. Artifacts (Saved Packages)</h4>
+            <p>Saves versioned build bundles and test failure screenshots so teams can deploy cleanly or roll back if needed.</p>
           </div>
         </div>
         <div class="glossary-analogy">
-          <strong>Your Mission in ShopFlow-WebApp:</strong> Customers without an apartment number hit a crash at Checkout. Follow the 8 short guided lessons at the bottom of your screen to diagnose, fix, review, test, and deploy it like a real DevOps &amp; QA team!
+          <strong>Your Practice Task:</strong> Customers without an apartment number hit a crash at checkout. Follow the 8 guided lessons at the bottom of the screen to check the ticket, test the bug, commit a fix, merge a PR, and approve a release.
         </div>
       `,
       `
-        <button class="pill-btn" id="introExploreBtn">Let Me Explore Freely</button>
-        <button class="pill-btn primary" id="introStartLessonBtn">Start Lesson 1 (Highlight Where to Click)</button>
+        <button class="pill-btn" id="introExploreBtn">Explore on My Own</button>
+        <button class="pill-btn primary" id="introStartLessonBtn">Start Lesson 1</button>
       `,
       true
     );
@@ -2327,7 +2327,7 @@
     const linkedWis = (wi.linkedIds || []).map((wid) => state.workItems.find((w) => w.id === wid)).filter(Boolean);
 
     openModal(
-      `#${wi.id} — ${wi.type}`,
+      `#${wi.id}: ${wi.type}`,
       `
         <div class="form-group">
           <label>Title</label>
@@ -2387,7 +2387,7 @@
           <div>
             ${linkedWis.map((lw) => `<button type="button" class="trace-link-chip" data-jump-wi="${lw.id}">Work Item #${lw.id}: ${escapeHtml(lw.title.slice(0, 34))}</button>`).join("")}
             ${linkedPrs.map((lp) => `<button type="button" class="trace-link-chip" data-jump-pr="${lp.id}">PR #${lp.id} (${escapeHtml(lp.status)})</button>`).join("")}
-            ${!linkedWis.length && !linkedPrs.length ? `<span style="font-size:12px;color:var(--text-secondary);">No linked PRs or child items yet. Linking a PR to #${wi.id} automatically adds it here!</span>` : ""}
+            ${!linkedWis.length && !linkedPrs.length ? `<span style="font-size:12px;color:var(--text-secondary);">No linked PRs or child items yet. Linking a PR to #${wi.id} automatically adds it here.</span>` : ""}
           </div>
         </div>
 
@@ -2444,7 +2444,7 @@
         const first = !state.flags.movedOrCommentedStory;
         state.flags.movedOrCommentedStory = true;
         activeSpotlightSelector = null;
-        if (first) showToast("Lesson 1 Complete! You inspected and updated Story #101.", "success");
+        if (first) showToast("Lesson 1 Complete. You inspected and updated Story #101.", "success");
       } else {
         showToast(`Saved Work Item #${wi.id}`, "success");
       }
@@ -2529,16 +2529,16 @@
         comments: []
       });
 
-      let toastMsg = `Created ${type} #${newId} on Sprint Board!`;
+      let toastMsg = `Created ${type} #${newId} on Sprint Board.`;
       if (pre.source === "testrunner") {
         state.flags.loggedBugFromTestRunner = true;
         activeSpotlightSelector = null;
-        toastMsg = `Lesson 2 Complete! Bug #${newId} created from Test Runner and added to Sprint Board.`;
+        toastMsg = `Lesson 2 Complete. Bug #${newId} created from Test Runner and added to Sprint Board.`;
       }
       if (pre.source === "pipeline") {
         state.flags.loggedBugFromPipeline = true;
         activeSpotlightSelector = null;
-        toastMsg = `Lesson 6 Complete! Bug #${newId} logged with full stack trace & correlationId.`;
+        toastMsg = `Lesson 6 Complete. Bug #${newId} logged with full stack trace & correlationId.`;
       }
       saveState();
       closeModal();
@@ -2615,7 +2615,7 @@
     const tc = state.testCases.find((t) => t.id === tcId);
     if (!tc) return;
     openModal(
-      `Test Case #${tc.id} — Details`,
+      `Test Case #${tc.id} Details`,
       `
         <p style="font-weight:700;font-size:15px;margin-bottom:8px;">${escapeHtml(tc.title)}</p>
         <div style="margin-bottom:12px;display:flex;gap:8px;flex-wrap:wrap;">
@@ -2658,11 +2658,11 @@
       const allPass = stepStatuses.every((s) => s === "pass");
 
       openModal(
-        `Azure Test Runner — Test Case #${tc.id}`,
+        `Azure Test Runner: Test Case #${tc.id}`,
         `
           <div style="margin-bottom:12px;">
             <strong>${escapeHtml(tc.title)}</strong>
-            <div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">Mark each step Pass or Fail. If a step fails, click <strong>Create Bug from Failure</strong> and Azure DevOps pre-fills the Bug report for you!</div>
+            <div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">Mark each step Pass or Fail. If a step fails, click <strong>Create Bug from Failure</strong> and Azure DevOps pre-fills the Bug report for you.</div>
           </div>
           ${tc.steps.map((s, idx) => `
             <div class="step-row ${stepStatuses[idx] === "pass" ? "step-pass" : stepStatuses[idx] === "fail" ? "step-fail" : ""}">
@@ -2731,7 +2731,7 @@
         tc.outcome = outcome;
         state.testRuns.unshift({
           id: 303 + state.testRuns.length,
-          title: `Manual Run — #${tc.id} ${tc.title.slice(0, 34)}`,
+          title: `Manual Run: #${tc.id} ${tc.title.slice(0, 34)}`,
           type: "Manual",
           date: nowStamp(),
           passed: outcome === "Passed" ? 1 : 0,
@@ -2899,12 +2899,12 @@
 
   function openRunPipelineModal() {
     openModal(
-      "Run Pipeline — ShopFlow-CI-CD",
+      "Run Pipeline: ShopFlow-CI-CD",
       `
         <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:12px;">
           ${isMainFixed()
-            ? "Notice: Because your null-safe fix has been merged into <code>main</code>, running Full Regression on <code>main</code> will now PASS all green!"
-            : "Notice: The checkout bug is still unmerged on <code>main</code>, so Full Regression on <code>main</code> will catch it and fail (unless you fixed & merged it first, or run against your fixed feature branch!)."
+            ? "Notice: Because your null-safe fix has been merged into <code>main</code>, running Full Regression on <code>main</code> will now PASS all green."
+            : "Notice: The checkout bug is still unmerged on <code>main</code>, so Full Regression on <code>main</code> will catch it and fail (unless you fixed & merged it first, or run against your fixed feature branch.)."
           }
         </p>
         <div class="form-group">
@@ -2993,7 +2993,7 @@
       newRun.stages[1].duration = willFail ? "1m 32s" : "1m 14s";
       newRun.stages[1].logs = willFail
         ? `Running 4 tests using 4 workers (ENV=${env})\n  PASS  customer signs in and adds item to cart (2.9s)\n  PASS  applies WELCOME10 discount code (1.3s)\n  PASS  checkout with apartment number succeeds (2.1s)\n  FAIL  checkout without optional apartment does not return HTTP 500 (1.7s)\n##[error]1 failed, 3 passed. Exit code 1.`
-        : `Running ${suite === "Smoke" ? 3 : 4} tests using 4 workers (ENV=${env})\n  PASS  customer signs in and adds item to cart (2.8s)\n  PASS  applies WELCOME10 discount code (1.2s)\n  PASS  checkout with apartment number succeeds (2.0s)${suite === "Full Regression" ? "\n  PASS  checkout without optional apartment does not return HTTP 500 (1.5s)" : ""}\nPASS: All automated tests succeeded!`;
+        : `Running ${suite === "Smoke" ? 3 : 4} tests using 4 workers (ENV=${env})\n  PASS  customer signs in and adds item to cart (2.8s)\n  PASS  applies WELCOME10 discount code (1.2s)\n  PASS  checkout with apartment number succeeds (2.0s)${suite === "Full Regression" ? "\n  PASS  checkout without optional apartment does not return HTTP 500 (1.5s)" : ""}\nPASS: All automated tests succeeded.`;
 
       newRun.stages[2].status = "Succeeded";
       newRun.stages[2].duration = "11s";
@@ -3014,7 +3014,7 @@
               stackTrace: `Expected: 201\nReceived: 500\n\n{"error":"TypeError","message":"Cannot read properties of undefined (reading 'trim') at src/checkoutMapper.ts:19","correlationId":"corr-shop-${runId}-b4e9"}\n    at tests/checkout.spec.ts:28:26`,
               plainBreakdown: [
                 "Branch '" + branch + "' still has the unfixed checkoutMapper.ts bug.",
-                "Fix it on your feature branch and Squash Merge into main, then re-run to watch this turn GREEN!"
+                "Fix it on your feature branch and Squash Merge into main, then re-run to watch this turn GREEN."
               ]
             },
             { name: "applies WELCOME10 discount code", file: "tests/auth-cart.spec.ts:12", status: "Passed", duration: "1.3s", error: "", stackTrace: "", plainBreakdown: [] },
@@ -3119,7 +3119,7 @@
                 </div>
                 ${isAnswered ? `
                   <div class="quiz-explain">
-                    <strong>${chosen === q.correctIndex ? "Correct!" : "Not quite — here is why:"}</strong> ${escapeHtml(q.explanation)}
+                    <strong>${chosen === q.correctIndex ? "Correct." : "Not quite. Here is why:"}</strong> ${escapeHtml(q.explanation)}
                   </div>
                 ` : ""}
               </div>
@@ -3176,7 +3176,7 @@
             const first = !state.flags.completedQuiz;
             state.flags.completedQuiz = true;
             activeSpotlightSelector = null;
-            if (first) showToast("Lesson 8 Complete! You finished the Azure DevOps Mastery Quiz.", "success");
+            if (first) showToast("Lesson 8 Complete. You finished the Azure DevOps Mastery Quiz.", "success");
           }
           saveState();
           render();
@@ -3286,7 +3286,7 @@
         if (`#${r.id} ${r.commitMsg} ${r.status}`.toLowerCase().includes(q)) {
           hits.push({
             type: "Pipeline",
-            label: `Run #${r.id} (${r.status}) — ${r.commitMsg}`,
+            label: `Run #${r.id} (${r.status}): ${r.commitMsg}`,
             action: () => {
               state.activeSection = "pipelines";
               state.pipelinesTab = "runDetail";
@@ -3301,7 +3301,7 @@
         if (k.toLowerCase().includes(q)) {
           hits.push({
             type: "Term",
-            label: `${k} — ${DATA.TERMS[k].plain.slice(0, 48)}...`,
+            label: `${k}: ${DATA.TERMS[k].plain.slice(0, 48)}...`,
             action: () => openGlossaryModal("glossary")
           });
         }
@@ -3417,7 +3417,7 @@
     a.download = "azure-devops-sandbox-session.json";
     a.click();
     URL.revokeObjectURL(url);
-    showToast("Sandbox session exported to JSON!", "success");
+    showToast("Sandbox session exported to JSON.", "success");
   });
 
   document.getElementById("importJsonBtn").addEventListener("click", () => {
@@ -3435,7 +3435,7 @@
         state = parsed;
         saveState();
         render();
-        showToast("Sandbox session loaded!", "success");
+        showToast("Sandbox session loaded.", "success");
       } catch (err) {
         showToast("Invalid JSON session file.", "warn");
       }

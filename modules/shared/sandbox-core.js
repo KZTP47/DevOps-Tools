@@ -176,7 +176,7 @@
         <div class="sb-coach-banner">
           <div style="flex:1;min-width:220px;">
             <strong class="title">${renderTicks(title)}</strong> ${renderTicks(body)}
-            ${analogy ? `<div class="sb-analogy"><strong>Everyday analogy:</strong> ${renderTicks(analogy)}</div>` : ""}
+            ${analogy ? `<div class="sb-analogy"><strong>Example:</strong> ${renderTicks(analogy)}</div>` : ""}
           </div>
           ${actionHtml || ""}
         </div>
@@ -216,9 +216,9 @@
           const pop = document.getElementById("termPopover");
           document.getElementById("termPopoverTitle").textContent = key;
           document.getElementById("termPopoverBody").innerHTML = `
-            <div><strong>Plain English:</strong> ${formatInline(t.plain)}</div>
-            <div class="term-popover-analogy"><strong>Everyday Analogy:</strong> ${formatInline(t.analogy)}</div>
-            <div style="color:var(--sb-text-secondary);"><strong>On the job:</strong> ${formatInline(t.realJob)}</div>
+            <div><strong>Meaning:</strong> ${formatInline(t.plain)}</div>
+            <div class="term-popover-analogy"><strong>Example:</strong> ${formatInline(t.analogy)}</div>
+            <div style="color:var(--sb-text-secondary);"><strong>At work:</strong> ${formatInline(t.realJob)}</div>
           `;
           pop.classList.add("open");
           pop.setAttribute("aria-hidden", "false");
@@ -238,13 +238,13 @@
         config.introTitle,
         `
           <p style="font-size:14.5px;margin-bottom:8px;">
-            <strong>Never used ${escapeHtml(config.toolName)} before?</strong> Take a deep breath — you are in a 100% safe learning space.
+            <strong>New to ${escapeHtml(config.toolName)}?</strong> Start here.
           </p>
           <p style="font-size:13px;color:var(--sb-text-secondary);margin-bottom:12px;">
-            ${escapeHtml(config.introSubtitle)} Nothing goes online, you cannot break anything, and you can press <strong>Reset Sandbox</strong> anytime.
+            ${escapeHtml(config.introSubtitle)} Everything stays on your computer. You cannot break anything, and you can press <strong>Reset Sandbox</strong> anytime.
           </p>
           <div style="font-size:12px;font-weight:800;color:var(--sb-accent);text-transform:uppercase;margin-bottom:6px;">
-            30-Second Visual Map (Plain-English Analogies)
+            Quick Overview
           </div>
           <div class="sb-intro-grid">
             ${config.introCards.map((c) => `
@@ -255,13 +255,13 @@
             `).join("")}
           </div>
           <div class="term-popover-analogy" style="margin-top:10px;">
-            <strong>Your Guided Practice Mission:</strong> ${escapeHtml(config.introMission)}
+            <strong>Your Practice Task:</strong> ${escapeHtml(config.introMission)}
           </div>
         `,
         `
           ${speechAllowed ? `<button class="sb-btn" id="introReadBtn">Read Aloud</button>` : ""}
-          <button class="sb-btn" id="introExploreBtn">Explore Freely</button>
-          <button class="sb-btn primary" id="introStartBtn">Start Lesson 1 (Show Me Where to Click)</button>
+          <button class="sb-btn" id="introExploreBtn">Explore on My Own</button>
+          <button class="sb-btn primary" id="introStartBtn">Start Lesson 1</button>
         `,
         true
       );
@@ -308,29 +308,29 @@
 
         const html = `
           <div class="sb-tabs">
-            <div class="sb-tab ${activeTab === "glossary" ? "active" : ""}" data-gtab="glossary">Plain-English Dictionary (${Object.keys(config.terms).length} Terms)</div>
-            <div class="sb-tab ${activeTab === "quiz" ? "active" : ""}" data-gtab="quiz">Quick Mastery Quiz (${correctCount}/${config.quiz.length} Correct)</div>
+            <div class="sb-tab ${activeTab === "glossary" ? "active" : ""}" data-gtab="glossary">Dictionary (${Object.keys(config.terms).length} Terms)</div>
+            <div class="sb-tab ${activeTab === "quiz" ? "active" : ""}" data-gtab="quiz">Quiz (${correctCount}/${config.quiz.length} Correct)</div>
           </div>
 
           ${activeTab === "glossary" ? `
             <div class="sb-form-group">
-              <input class="sb-input" id="sbGlossaryFilter" value="${escapeHtml(search)}" placeholder="Search terms in plain English..." />
+              <input class="sb-input" id="sbGlossaryFilter" value="${escapeHtml(search)}" placeholder="Search terms..." />
             </div>
             ${termKeys.map((k) => {
               const t = config.terms[k];
               return `
                 <div class="sb-glossary-card">
                   <h4>${escapeHtml(k)}</h4>
-                  <div style="font-size:13px;margin-bottom:5px;"><strong>Plain English:</strong> ${formatInline(t.plain)}</div>
-                  <div class="term-popover-analogy"><strong>Everyday Analogy:</strong> ${formatInline(t.analogy)}</div>
-                  <div style="font-size:12px;color:var(--sb-text-secondary);margin-top:5px;"><strong>On the job:</strong> ${formatInline(t.realJob)}</div>
+                  <div style="font-size:13px;margin-bottom:5px;"><strong>Meaning:</strong> ${formatInline(t.plain)}</div>
+                  <div class="term-popover-analogy"><strong>Example:</strong> ${formatInline(t.analogy)}</div>
+                  <div style="font-size:12px;color:var(--sb-text-secondary);margin-top:5px;"><strong>At work:</strong> ${formatInline(t.realJob)}</div>
                 </div>
               `;
             }).join("")}
           ` : `
             <div style="margin-bottom:14px;">
               <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px;">
-                <strong>Mastery Check Progress</strong>
+                <strong>Quiz Progress</strong>
                 <span>${answeredCount}/${config.quiz.length} Answered &middot; ${correctCount} Correct</span>
               </div>
               <div class="sb-progress-bar"><div class="sb-progress-fill" style="width:${Math.round((answeredCount / config.quiz.length) * 100)}%"></div></div>
@@ -353,7 +353,7 @@
                   </div>
                   ${isAnswered ? `
                     <div class="sb-quiz-explain">
-                      <strong>${chosen === q.correctIndex ? "Correct!" : "Good try — here is why:"}</strong> ${formatInline(q.explanation)}
+                      <strong>${chosen === q.correctIndex ? "Correct." : "Not quite. Here is why:"}</strong> ${formatInline(q.explanation)}
                     </div>
                   ` : ""}
                 </div>
@@ -363,7 +363,7 @@
         `;
 
         openModal(
-          `${config.toolName} — Plain-English Dictionary & Mastery Quiz`,
+          `${config.toolName}: Dictionary and Quiz`,
           html,
           `
             ${activeTab === "quiz" && answeredCount > 0 ? `<button class="sb-btn" id="sbResetQuizBtn">Retry Quiz</button>` : ""}
@@ -400,7 +400,7 @@
               const first = !state.flags.completedQuiz;
               state.flags.completedQuiz = true;
               clearSpotlight();
-              if (first) showToast(`Final Lesson Complete! You mastered ${config.toolName}!`, "success");
+              if (first) showToast(`Quiz finished. All ${config.toolName} lessons done.`, "success");
             }
             saveState();
             renderAll();
@@ -437,7 +437,7 @@
         drawerBody.innerHTML = `
           <div style="margin-bottom:14px;">
             <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px;">
-              <strong>Zero-to-Hero Progress</strong>
+              <strong>Lesson Progress</strong>
               <span>${pct}% Complete (${doneCount}/${lessons.length})</span>
             </div>
             <div class="sb-progress-bar"><div class="sb-progress-fill" style="width:${pct}%"></div></div>
@@ -450,7 +450,7 @@
               </h4>
               <p>${formatInline(l.why)}</p>
               <ol>${l.steps.map((s) => `<li>${formatInline(s)}</li>`).join("")}</ol>
-              ${!l.done ? `<div style="margin-top:9px;"><button class="sb-btn sm primary" data-lesson-go="${l.id}">Take Me There &amp; Highlight -&gt;</button></div>` : ""}
+              ${!l.done ? `<div style="margin-top:9px;"><button class="sb-btn sm primary" data-lesson-go="${l.id}">Go to Step -&gt;</button></div>` : ""}
             </div>
           `).join("")}
         `;
@@ -477,10 +477,10 @@
       if (!nextLesson) {
         bar.innerHTML = `
           <div class="sb-coach-bar-left">
-            <span class="sb-step-pill complete">All ${lessons.length}/${lessons.length} Lessons Done!</span>
+            <span class="sb-step-pill complete">${lessons.length}/${lessons.length} Done</span>
             <div>
-              <div class="sb-coach-bar-title">You Mastered the ${escapeHtml(config.toolName)} Sandbox!</div>
-              <div class="sb-coach-bar-next">Keep experimenting freely, switch Coach Mode OFF for pure tool mode, or press Reset Sandbox to practice again.</div>
+              <div class="sb-coach-bar-title">All ${escapeHtml(config.toolName)} lessons completed.</div>
+              <div class="sb-coach-bar-next">You can keep practicing, turn Coach OFF for the plain tool view, or press Reset Sandbox to start over.</div>
             </div>
           </div>
           <div class="sb-coach-bar-actions">
@@ -504,7 +504,7 @@
           </div>
         </div>
         <div class="sb-coach-bar-actions">
-          <button class="sb-btn primary" id="sbHighlightBtn">Show Me Where to Click</button>
+          <button class="sb-btn primary" id="sbHighlightBtn">Show Where to Click</button>
           ${speechAllowed ? `<button class="sb-btn" id="sbReadStepBtn" title="Read this step out loud">Read Aloud</button>` : ""}
           <button class="sb-btn" id="sbWhyBtn">Why?</button>
           <button class="sb-btn" id="sbAllLessonsBtn">Lessons (${doneCount}/${lessons.length})</button>
@@ -513,7 +513,7 @@
 
       document.getElementById("sbHighlightBtn").addEventListener("click", () => {
         nextLesson.go();
-        showToast(`Lesson ${nextLesson.num}: Follow the pulsing highlight!`);
+        showToast(`Lesson ${nextLesson.num}: Click the highlighted item.`);
       });
 
       const readBtn = document.getElementById("sbReadStepBtn");
@@ -600,7 +600,7 @@
           if (!state.coachMode) clearSpotlight();
           saveState();
           renderAll();
-          showToast(state.coachMode ? "Beginner Coach Mode ON." : "Coach Mode OFF (Pure Tool Interface).");
+          showToast(state.coachMode ? "Coach mode turned on." : "Coach mode turned off.");
         });
       }
 
@@ -655,7 +655,7 @@
           a.download = `${config.storageKey}.json`;
           a.click();
           URL.revokeObjectURL(url);
-          showToast("Saved sandbox progress to JSON!", "success");
+          showToast("Saved progress to JSON.", "success");
         });
       }
 
@@ -674,7 +674,7 @@
               state = parsed;
               saveState();
               renderAll();
-              showToast("Loaded saved sandbox session!", "success");
+              showToast("Loaded saved session.", "success");
             } catch (err) {
               showToast("That JSON file does not match this sandbox.", "warn");
             }

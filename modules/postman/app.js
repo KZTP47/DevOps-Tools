@@ -7,7 +7,7 @@
     "REST API": {
       plain: "A structured way for apps (like a website or phone app) to talk to a backend server using simple web addresses (URLs) and JSON data.",
       analogy: "Like a restaurant waiter taking your order to the kitchen and bringing back your food.",
-      realJob: "QA testers and backend developers use Postman every day to test APIs directly before the frontend UI is even built!"
+      realJob: "QA testers and backend developers use Postman every day to test APIs directly before the frontend UI is even built."
     },
     "HTTP Methods (GET/POST/PUT/DELETE)": {
       plain: "The action verb telling the server what you want: GET = Read data, POST = Create new data, PUT = Update existing data, DELETE = Remove data.",
@@ -15,9 +15,9 @@
       realJob: "Also called CRUD (Create, Read, Update, Delete)."
     },
     "HTTP Status Code": {
-      plain: "A 3-digit number returned by the server summarizing what happened: 200 OK / 201 Created = Success! 400 = Bad input, 401 = Login required, 404 = Not found, 500 = Server crash.",
-      analogy: "Like a traffic light: 2xx = Green (Success!), 4xx = Yellow (Check your request), 5xx = Red (Server broke!).",
-      realJob: "Never only look at the JSON body — always assert the exact HTTP Status Code in your API tests."
+      plain: "A 3-digit number returned by the server summarizing what happened: 200 OK / 201 Created = Success. 400 = Bad input, 401 = Login required, 404 = Not found, 500 = Server crash.",
+      analogy: "Like a traffic light: 2xx = Green (Success.), 4xx = Yellow (Check your request), 5xx = Red (Server broke.).",
+      realJob: "Check both the JSON body and the exact HTTP status code in your API tests."
     },
     "Query Parameters": {
       plain: "Optional key=value filters attached after `?` at the end of a URL (like `/products?category=shoes`) to narrow down results.",
@@ -31,7 +31,7 @@
     },
     "Bearer Token (Authorization)": {
       plain: "A digital pass (`Authorization: Bearer sf_tok_...`) given to you after logging in so protected endpoints know who you are.",
-      analogy: "Like showing your concert wristband at the VIP door — without it, the guard replies `401 Unauthorized`!",
+      analogy: "A concert wristband at a restricted door. Without it, the guard replies `401 Unauthorized`.",
       realJob: "In Postman, teams save the token into `{{authToken}}` once after login and reuse it across every private endpoint."
     },
     "Environment Variables ({{baseUrl}})": {
@@ -42,16 +42,16 @@
     "Postman Tests (pm.test)": {
       plain: "Short JavaScript checks in the Tests tab (`pm.expect(pm.response.code).to.eql(200)`) that automatically verify every response and run inside CI via Newman.",
       analogy: "Like an automated proofreader stamping PASS or FAIL on every server reply.",
-      realJob: "Collections with `pm.test` checks can be exported and run automatically inside GitHub Actions, Jenkins, or Azure Pipelines!"
+      realJob: "Collections with `pm.test` checks can be exported and run automatically inside GitHub Actions, Jenkins, or Azure Pipelines."
     }
   };
 
   const STATUS_PLAIN = {
-    200: "200 OK — Everything worked! The server understood your request and sent back the data.",
-    201: "201 Created — Success! The server created and saved your brand-new record in the database.",
-    400: "400 Bad Request — The server could not accept your input (for example, invalid JSON or missing required fields like 'name' or 'price').",
-    401: "401 Unauthorized — Stop! This endpoint is private and requires a valid Bearer Token from Login.",
-    404: "404 Not Found — The server checked the database, and no item with that ID exists."
+    200: "200 OK: The request worked and the server sent back the data.",
+    201: "201 Created: The server created and saved the new item in the database.",
+    400: "400 Bad Request: The server rejected the input. Check for valid JSON and required fields like 'name' and 'price'.",
+    401: "401 Unauthorized: This endpoint is private and requires a valid Bearer Token from Login.",
+    404: "404 Not Found: No item with that ID exists in the database."
   };
 
   const QUIZ = [
@@ -71,7 +71,7 @@
         "The internet cable is unplugged."
       ],
       correctIndex: 1,
-      explanation: "401 Unauthorized means authentication is missing or invalid — like arriving at a VIP door without showing your wristband."
+      explanation: "401 Unauthorized means authentication is missing or invalid, like arriving at a restricted door without a pass."
     },
     {
       id: "pm3",
@@ -99,7 +99,7 @@
       id: "pm5",
       question: "What does the Postman `Tests` tab (`pm.test(...)`) allow QA engineers to do?",
       options: [
-        "Automatically verify status codes, JSON fields, and speed on every request — and run the entire Collection in CI/CD!",
+        "Automatically check status codes, JSON fields, and response speed, and run the whole Collection in CI/CD.",
         "Design CSS animations.",
         "Install Windows updates."
       ],
@@ -267,12 +267,12 @@
       if (!silent) {
         if (!state.flags.sentFirstGet) {
           state.flags.sentFirstGet = true;
-          core.showToast("Lesson 1 Complete! Your GET request returned 200 OK with live JSON products.", "success");
+          core.showToast("Lesson 1 Complete. Your GET request returned 200 OK with live JSON products.", "success");
         }
         if (cat) {
           const firstParam = !state.flags.usedQueryParam;
           state.flags.usedQueryParam = true;
-          if (firstParam) core.showToast(`Lesson 2 Complete! Query param ?category=${cat} filtered the API response.`, "success");
+          if (firstParam) core.showToast(`Lesson 2 Complete. Query param ?category=${cat} filtered the API response.`, "success");
         }
       }
     } else if (method === "GET" && pathname.startsWith("/api/v1/products/")) {
@@ -303,11 +303,11 @@
           state.dbProducts.push(created);
           status = 201;
           statusText = "Created";
-          json = { message: "Product saved to ShopFlow database!", product: created };
+          json = { message: "Product saved to ShopFlow database.", product: created };
           if (!silent) {
             const firstPost = !state.flags.createdProductPost;
             state.flags.createdProductPost = true;
-            if (firstPost) core.showToast("Lesson 3 Complete! Created a brand-new product (HTTP 201 Created)!", "success");
+            if (firstPost) core.showToast("Lesson 3 Complete. Created a brand-new product (HTTP 201 Created).", "success");
           }
         }
       } catch (err) {
@@ -322,11 +322,11 @@
       status = 200;
       statusText = "OK";
       json = {
-        message: "Login successful! Token auto-saved to {{authToken}} environment variable.",
+        message: "Login successful. Token auto-saved to {{authToken}} environment variable.",
         token,
         expiresIn: "3600s"
       };
-      if (!silent) core.showToast("Logged in! Token saved to {{authToken}} — now try GET Private Orders with Bearer Auth!", "success");
+      if (!silent) core.showToast("Logged in. Token saved to {{authToken}}. Now try GET Private Orders with Bearer Auth.", "success");
     } else if (method === "GET" && pathname === "/api/v1/orders") {
       const resolvedTok = resolveVars(state, req.authTokenInput);
       const hasValidAuth = req.authType === "bearer" && resolvedTok && resolvedTok.startsWith("sf_tok_");
@@ -335,7 +335,7 @@
         statusText = "Unauthorized";
         json = {
           error: "Unauthorized",
-          message: "Missing or invalid Bearer Token! Run '3. Login' first, then switch Authorization tab to Bearer Token."
+          message: "Missing or invalid Bearer Token. Run '3. Login' first, then switch Authorization tab to Bearer Token."
         };
       } else {
         status = 200;
@@ -348,7 +348,7 @@
         if (!silent) {
           const firstAuth = !state.flags.unlockedPrivateOrders;
           state.flags.unlockedPrivateOrders = true;
-          if (firstAuth) core.showToast("Lesson 4 Complete! Bearer Token unlocked the protected Orders API (200 OK)!", "success");
+          if (firstAuth) core.showToast("Lesson 4 Complete. Bearer Token unlocked the protected Orders API (200 OK).", "success");
         }
       }
     } else if (method === "DELETE" && pathname.startsWith("/api/v1/products/")) {
@@ -411,8 +411,8 @@
         num: 1,
         title: "Send Your First `GET` Request & Read `200 OK` JSON",
         done: state.flags.sentFirstGet,
-        why: "GET requests safely ask an API server to show you data — the easiest first step in API testing.",
-        coachNext: "Make sure `1. Get All Products` is selected, then click the orange **Send** button and read the green `200 OK` response below!",
+        why: "GET requests ask an API server to return data without changing anything.",
+        coachNext: "Make sure `1. Get All Products` is selected, then click the orange **Send** button and read the green `200 OK` response below.",
         steps: [
           "Select `1. Get All Products` in the left Collection.",
           "Click the bright orange **Send** button.",
@@ -437,7 +437,7 @@
         steps: [
           "Open the **Params** tab on `1. Get All Products`.",
           "Click 'Fill Guided Param (category=shoes)' (or type Key=`category`, Value=`shoes`).",
-          "Click **Send** and verify only shoes come back!"
+          "Click **Send** and verify only shoes come back."
         ],
         go: () => {
           state.sidebarMode = "collections";
@@ -454,11 +454,11 @@
         title: "Create a New Product with `POST` and a JSON Body",
         done: state.flags.createdProductPost,
         why: "POST requests send JSON data to create new records and normally respond with `201 Created`.",
-        coachNext: "Select `2. Create New Product` in the sidebar, view its JSON in the **Body** tab, and click **Send** to receive `201 Created`!",
+        coachNext: "Select `2. Create New Product` in the sidebar, view its JSON in the **Body** tab, and click **Send** to receive `201 Created`.",
         steps: [
           "Select `2. Create New Product` in the left Collection.",
           "Inspect the JSON inside the **Body** tab.",
-          "Click **Send** to create the product live (`201 Created`)!"
+          "Click **Send** to create the product live (`201 Created`)."
         ],
         go: () => {
           state.sidebarMode = "collections";
@@ -476,12 +476,12 @@
         done: state.flags.unlockedPrivateOrders,
         why: "Private APIs block anonymous visitors with `401 Unauthorized` until you log in and attach a Bearer Token.",
         coachNext: !state.environments[state.activeEnv].authToken
-          ? "First select `3. Login (Get Bearer Token)` and click **Send** to get your VIP token!"
+          ? "First select `3. Login (Get Bearer Token)` and click **Send** to get your VIP token."
           : "Now select `4. Get Private Orders (Auth)` -> open **Authorization** -> click 'Use Bearer Token ({{authToken}})' -> click **Send**!",
         steps: [
           "Select `3. Login (Get Bearer Token)` and click **Send** (auto-saves `{{authToken}}`).",
           "Select `4. Get Private Orders (Auth)` and open the **Authorization** tab.",
-          "Select `Bearer Token` (or click 'Apply Guided Bearer Auth') and click **Send** to get `200 OK`!"
+          "Select `Bearer Token` (or click 'Apply Guided Bearer Auth') and click **Send** to get `200 OK`."
         ],
         go: () => {
           state.sidebarMode = "collections";
@@ -504,10 +504,10 @@
         title: "Switch Postman Environments (`Staging` <-> `Production`)",
         done: state.flags.switchedEnvironment,
         why: "Using `{{baseUrl}}` lets you aim the exact same API requests at Staging or Production in one click.",
-        coachNext: "Use the Environment dropdown in the top right (currently `" + state.activeEnv + "`) to switch between Staging and Production!",
+        coachNext: "Use the Environment dropdown in the top right (currently `" + state.activeEnv + "`) to switch between Staging and Production.",
         steps: [
           "Click the Environment dropdown in the top bar (next to Coach: ON).",
-          "Switch between `Staging` and `Production` and notice how `{{baseUrl}}` resolves automatically!"
+          "Switch between `Staging` and `Production` and notice how `{{baseUrl}}` resolves automatically."
         ],
         go: () => {
           state.sidebarMode = "environments";
@@ -522,10 +522,10 @@
         title: "Run Automated API Tests with the Collection Runner",
         done: state.flags.ranCollectionOrTests,
         why: "QA engineers run entire Collections with `pm.test(...)` checks in 1 second to verify every endpoint before release.",
-        coachNext: "Click the **Run Collection** button in the top header to execute all 5 API requests and automated assertions at once!",
+        coachNext: "Click the **Run Collection** button in the top header to execute all 5 API requests and automated assertions at once.",
         steps: [
           "Click **Run Collection** in the header.",
-          "Inspect the automated PASS/FAIL summary for every endpoint in your ShopFlow Collection!"
+          "Inspect the automated PASS/FAIL summary for every endpoint in your ShopFlow Collection."
         ],
         go: () => {
           state.sidebarMode = "collections";
@@ -593,7 +593,7 @@
             <span class="sb-badge ${h.status < 300 ? "passed" : "failed"}" style="font-size:10.5px;">${h.status}</span>
             <div style="color:var(--sb-text-secondary);font-family:var(--sb-font-mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px;">${escapeHtml(h.url)}</div>
           </div>
-        `).join("") : `<div style="padding:12px;font-size:12px;color:var(--sb-text-muted);">No requests sent yet. Click Send!</div>`}
+        `).join("") : `<div style="padding:12px;font-size:12px;color:var(--sb-text-muted);">No requests sent yet. Click Send.</div>`}
       `}
     `;
 
@@ -637,8 +637,8 @@
 
     body.innerHTML = `
       ${core.coachBanner(
-        "Postman = Your API Testing Notepad!",
-        `Pick a Method ${core.termTip("HTTP Methods (GET/POST/PUT/DELETE)")}, check the URL (notice <code>{{baseUrl}}</code> ${core.termTip("Environment Variables ({{baseUrl}})")}), and press orange <strong>Send</strong> to talk directly to the live simulated ShopFlow backend!`,
+        "Postman = Your API Testing Notepad.",
+        `Pick a Method ${core.termTip("HTTP Methods (GET/POST/PUT/DELETE)")}, check the URL (notice <code>{{baseUrl}}</code> ${core.termTip("Environment Variables ({{baseUrl}})")}), and press orange <strong>Send</strong> to talk directly to the live simulated ShopFlow backend.`,
         "Like talking straight to the restaurant waiter: GET asks for the menu, POST places a new order, and Bearer Auth shows your VIP wristband."
       )}
 
@@ -741,7 +741,7 @@
 
           ${state.coachMode && STATUS_PLAIN[resp.status] ? `
             <div class="sb-decoder-box ${resp.status < 300 ? "good" : ""}">
-              <strong>Plain-English Status Decoder:</strong> ${escapeHtml(STATUS_PLAIN[resp.status])}
+              <strong>Status Meaning:</strong> ${escapeHtml(STATUS_PLAIN[resp.status])}
             </div>
           ` : ""}
 
@@ -762,7 +762,7 @@
           `}
         ` : `
           <p style="font-size:13.5px;color:var(--sb-text-secondary);padding:16px 0;">
-            Click the bright orange <strong>Send</strong> button above to send this request to the ShopFlow REST API and inspect the live response!
+            Click the bright orange <strong>Send</strong> button above to send this request to the ShopFlow REST API and inspect the live response.
           </p>
         `}
       </div>
@@ -807,7 +807,7 @@
         req.paramVal = "shoes";
         core.setSpotlight("#pmSendBtn");
         core.saveState();
-        core.showToast("Added Query Param `category = shoes`! Now click Send.", "success");
+        core.showToast("Added Query Param `category = shoes`. Now click Send.", "success");
         core.render();
       });
     }
@@ -833,7 +833,7 @@
         req.authTokenInput = "{{authToken}}";
         core.setSpotlight("#pmSendBtn");
         core.saveState();
-        core.showToast("Set Authorization to Bearer Token (`{{authToken}}`)! Click Send now.", "success");
+        core.showToast("Set Authorization to Bearer Token (`{{authToken}}`). Click Send now.", "success");
         core.render();
       });
     }
@@ -847,7 +847,7 @@
         req.body = `{\n  "name": "Trail Runner Cap",\n  "category": "accessories",\n  "price": 24\n}`;
         core.setSpotlight("#pmSendBtn");
         core.saveState();
-        core.showToast("Filled valid JSON body! Click Send to create it.", "success");
+        core.showToast("Filled valid JSON body. Click Send to create it.", "success");
         core.render();
       });
     }
@@ -863,7 +863,7 @@
               : { id: "t-json", label: "Response is valid JSON", code: "pm.test('Valid JSON object', () => pm.response.to.be.json);", enabled: true }
           );
           core.saveState();
-          core.showToast("Added automated test snippet! Click Send to run it.", "success");
+          core.showToast("Added automated test snippet. Click Send to run it.", "success");
           core.render();
         }
       });
@@ -885,10 +885,10 @@
     const passedChecks = results.reduce((acc, r) => acc + r.tests.filter((t) => t.passed).length, 0);
 
     core.openModal(
-      `Collection Runner — ShopFlow API (${passedChecks}/${totalChecks} Assertions Passed)`,
+      `Collection Runner: ShopFlow API (${passedChecks}/${totalChecks} Passed)`,
       `
         <p style="font-size:13px;color:var(--sb-text-secondary);margin-bottom:12px;">
-          In real QA pipelines, Postman Collections run automatically via <strong>Newman</strong> CLI to verify every endpoint in seconds!
+          In real QA pipelines, Postman Collections run automatically via <strong>Newman</strong> CLI to verify every endpoint in seconds.
         </p>
         <div class="sb-table-wrap">
           <table class="sb-table">
@@ -912,7 +912,7 @@
     );
     document.getElementById("closeRunnerBtn").addEventListener("click", () => {
       core.closeModal();
-      if (first) core.showToast("Lesson 6 Complete! Executed the entire Postman API Collection.", "success");
+      if (first) core.showToast("Lesson 6 Complete. Executed the entire Postman API Collection.", "success");
       core.render();
     });
   }
@@ -926,7 +926,7 @@
     core.saveState();
     core.showToast(
       first
-        ? `Lesson 5 Complete! Switched {{baseUrl}} to ${s.activeEnv} (${s.environments[s.activeEnv].baseUrl}).`
+        ? `Lesson 5 Complete. Switched {{baseUrl}} to ${s.activeEnv} (${s.environments[s.activeEnv].baseUrl}).`
         : `Active Environment: ${s.activeEnv}`,
       "success"
     );
@@ -936,15 +936,15 @@
   core = window.SandboxCore.create({
     storageKey: "postman_sandbox_v1",
     toolName: "Postman",
-    introTitle: "Welcome to the Postman Interactive Sandbox",
-    introSubtitle: "Practice talking directly to a live simulated REST API — test GET, POST, Query Params, Bearer Auth, Environments, and Automated Tests!",
+    introTitle: "Postman Sandbox Overview",
+    introSubtitle: "Practice sending requests to a local mock REST API: GET, POST, Query Params, Bearer Auth, Environments, and Automated Tests.",
     introCards: [
-      { title: "1. HTTP Methods", text: "GET reads data, POST creates data, PUT updates data, DELETE removes data.", color: "#0f8a4b" },
-      { title: "2. Status Codes", text: "200/201 = Success! 401 = Need Login Token, 404 = Not Found, 500 = Server Crash.", color: "#ff6c37" },
-      { title: "3. Environments ({{baseUrl}})", text: "Switch all endpoints between Staging and Production in 1 click.", color: "#1d63ed" },
-      { title: "4. Automated Tests", text: "Run `pm.test` checks across your whole Collection in seconds.", color: "#b7791f" }
+      { title: "1. HTTP Methods", text: "GET reads data, POST creates data, PUT updates data, and DELETE removes data.", color: "#0f8a4b" },
+      { title: "2. Status Codes", text: "200 and 201 mean success. 401 needs login, 404 means not found, and 500 is a server error.", color: "#ff6c37" },
+      { title: "3. Environments ({{baseUrl}})", text: "Switch all endpoints between Staging and Production from one menu.", color: "#1d63ed" },
+      { title: "4. Automated Tests", text: "Run `pm.test` checks across your whole Collection at once.", color: "#b7791f" }
     ],
-    introMission: "Follow the 7 short lessons at the bottom: fetch products with GET, filter with ?category=shoes, create a product with POST, unlock a 401 private endpoint using Login + Bearer Token, switch Environments, and run the Collection Runner!",
+    introMission: "Follow the 7 lessons at the bottom: fetch products with GET, filter with ?category=shoes, create a product with POST, unlock a 401 private endpoint with Login and Bearer Token, switch Environments, and run the Collection Runner.",
     terms: TERMS,
     quiz: QUIZ,
     createInitialState,
